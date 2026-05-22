@@ -1,0 +1,616 @@
+<!--
+    ╔══════════════════════════════════════════════════════════════════════════╗
+    ║                         Buttons.xaml                                    ║
+    ║           نظام الأزرار الموحّد — WPF + MaterialDesignInXAML             ║
+    ║  الأنواع:                                                                ║
+    ║   • Btn.Filled          — الزر الممتلئ (MD3 Filled)                     ║
+    ║   • Btn.Tonal           — الزر النغمي (MD3 Filled Tonal)                ║
+    ║   • Btn.Elevated        — الزر المرفوع (MD3 Elevated)                   ║
+    ║   • Btn.Outlined        — الزر المحاط بإطار (MD3 Outlined)              ║
+    ║   • Btn.Text            — الزر النصي (MD3 Text)                         ║
+    ║   • Btn.Danger          — زر الحذف والإجراءات الخطرة                    ║
+    ║   • Btn.DangerOutlined  — زر الخطر بإطار                                ║
+    ║   • Btn.Cancel          — زر الإلغاء الهادئ                             ║
+    ║   • Btn.Icon            — زر أيقونة                                     ║
+    ║   • Btn.OnAir           — زر البث المباشر مع نبض                        ║
+    ║   • Btn.Tab             — تبويب التنقل (RadioButton)                    ║
+    ║   • FAB.*               — أزرار الإجراء العائم (FAB)                    ║
+    ║   • Btn.Small/Medium/Large — أحجام قياسية                               ║
+    ║   • ToggleBtn.*         — أزرار التبديل                                 ║
+    ║   • Btn.WindowControl/Close — أزرار التحكم في النافذة                   ║
+    ║                                                                          ║
+    ║  كل الأنماط ترث من أنماط MaterialDesign المضمنة:                         ║
+    ║  MaterialDesignRaisedButton, MaterialDesignOutlinedButton,               ║
+    ║  MaterialDesignFlatButton, MaterialDesignFloatingActionButton            ║
+    ║                                                                          ║
+    ║  التبعيات: AppColors.xaml                                                ║
+    ║  مراجع الأسماء القديمة: Btn.Primary ← Btn.Filled                        ║
+    ║                         Btn.Secondary ← Btn.Outlined                     ║
+    ║                         Btn.Ghost ← Btn.Text                             ║
+    ╚══════════════════════════════════════════════════════════════════════════╝
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes">
+
+    <!--
+        ═══════════════════════════════════════════════════════════
+        Btn.Filled — الزر الممتلئ (MD3 Filled Button)
+        الاستخدام: حفظ، تأكيد، الإجراء الرئيسي
+        ═══════════════════════════════════════════════════════════
+    -->
+    <Style
+        x:Key="Btn.Filled"
+        BasedOn="{StaticResource MaterialDesignRaisedButton}"
+        TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource PrimaryMainBrush}" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="Padding" Value="24,0" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="md:ButtonAssist.CornerRadius" Value="{StaticResource RadiusLarge}" />
+        <Setter Property="md:ElevationAssist.Elevation" Value="Dp1" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{DynamicResource PrimaryDarkBrush}" />
+                <Setter Property="md:ElevationAssist.Elevation" Value="Dp3" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="{DynamicResource PrimaryDarkBrush}" />
+                <Setter Property="md:ElevationAssist.Elevation" Value="Dp0" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.38" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--
+        ═══════════════════════════════════════════════════════════
+        Btn.Tonal — الزر النغمي (MD3 Filled Tonal Button)
+        الاستخدام: إجراء ثانوي بدرجة أقل من التوكيد
+        ═══════════════════════════════════════════════════════════
+    -->
+    <Style
+        x:Key="Btn.Tonal"
+        BasedOn="{StaticResource MaterialDesignRaisedButton}"
+        TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource SecondaryContainerBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnSecondaryContainerBrush}" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="Padding" Value="24,0" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="md:ButtonAssist.CornerRadius" Value="{StaticResource RadiusLarge}" />
+        <Setter Property="md:ElevationAssist.Elevation" Value="Dp1" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{DynamicResource SecondaryMainBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource OnSecondaryBrush}" />
+                <Setter Property="md:ElevationAssist.Elevation" Value="Dp3" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="md:ElevationAssist.Elevation" Value="Dp0" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.38" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--
+        ═══════════════════════════════════════════════════════════
+        Btn.Elevated — الزر المرفوع (MD3 Elevated Button)
+        الاستخدام: إجراءات ذات بروز بصري أعلى
+        ═══════════════════════════════════════════════════════════
+    -->
+    <Style
+        x:Key="Btn.Elevated"
+        BasedOn="{StaticResource MaterialDesignRaisedButton}"
+        TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource SurfaceContainerLowestBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryMainBrush}" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="Padding" Value="24,0" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="md:ButtonAssist.CornerRadius" Value="{StaticResource RadiusLarge}" />
+        <Setter Property="md:ElevationAssist.Elevation" Value="Dp2" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{DynamicResource SurfaceContainerHighBrush}" />
+                <Setter Property="md:ElevationAssist.Elevation" Value="Dp4" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="md:ElevationAssist.Elevation" Value="Dp1" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.38" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--
+        ═══════════════════════════════════════════════════════════
+        Btn.Outlined — الزر المحاط بإطار (MD3 Outlined Button)
+        الاستخدام: عمليات ثانوية، تحرير، تصدير
+        ═══════════════════════════════════════════════════════════
+    -->
+    <Style
+        x:Key="Btn.Outlined"
+        BasedOn="{StaticResource MaterialDesignOutlinedButton}"
+        TargetType="Button">
+        <Setter Property="BorderBrush" Value="{DynamicResource OutlineVariantBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryMainBrush}" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="Padding" Value="20,0" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="md:ButtonAssist.CornerRadius" Value="{StaticResource RadiusLarge}" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{DynamicResource PrimaryXLightBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryMainBrush}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="{DynamicResource PrimaryLightBrush}" />
+                <Setter Property="Foreground" Value="White" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.38" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--
+        ═══════════════════════════════════════════════════════════
+        Btn.Text — الزر النصي (MD3 Text Button)
+        الاستخدام: روابط داخلية، إجراءات ثانوية خفية
+        ═══════════════════════════════════════════════════════════
+    -->
+    <Style
+        x:Key="Btn.Text"
+        BasedOn="{StaticResource MaterialDesignFlatButton}"
+        TargetType="Button">
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryMainBrush}" />
+        <Setter Property="Height" Value="36" />
+        <Setter Property="Padding" Value="16,0" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="md:ButtonAssist.CornerRadius" Value="6" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{DynamicResource PrimaryXLightBrush}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="{DynamicResource PrimaryLightBrush}" />
+                <Setter Property="Foreground" Value="White" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.38" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--
+        ═══════════════════════════════════════════════════════════
+        Btn.Danger — زر الحذف والإجراءات الخطرة
+        ═══════════════════════════════════════════════════════════
+    -->
+    <Style
+        x:Key="Btn.Danger"
+        BasedOn="{StaticResource MaterialDesignRaisedButton}"
+        TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource ErrorBrush}" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="Padding" Value="20,0" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="md:ButtonAssist.CornerRadius" Value="{StaticResource RadiusLarge}" />
+        <Setter Property="md:ElevationAssist.Elevation" Value="Dp1" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{DynamicResource OnErrorContainerBrush}" />
+                <Setter Property="md:ElevationAssist.Elevation" Value="Dp3" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="md:ElevationAssist.Elevation" Value="Dp0" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.38" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--
+        ═══════════════════════════════════════════════════════════
+        Btn.DangerOutlined — زر الخطر بإطار
+        ═══════════════════════════════════════════════════════════
+    -->
+    <Style
+        x:Key="Btn.DangerOutlined"
+        BasedOn="{StaticResource MaterialDesignOutlinedButton}"
+        TargetType="Button">
+        <Setter Property="BorderBrush" Value="{DynamicResource ErrorBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="Padding" Value="20,0" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="md:ButtonAssist.CornerRadius" Value="{StaticResource RadiusLarge}" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{DynamicResource ErrorContainerBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource OnErrorContainerBrush}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="{DynamicResource ErrorBrush}" />
+                <Setter Property="Foreground" Value="White" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.38" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--
+        ═══════════════════════════════════════════════════════════
+        Btn.Cancel — زر الإلغاء الهادئ (MD3 Text variant)
+        ═══════════════════════════════════════════════════════════
+    -->
+    <Style
+        x:Key="Btn.Cancel"
+        BasedOn="{StaticResource MaterialDesignFlatButton}"
+        TargetType="Button">
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="Padding" Value="16,0" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="md:ButtonAssist.CornerRadius" Value="{StaticResource RadiusLarge}" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{DynamicResource SurfaceContainerHighBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="{DynamicResource SurfaceContainerHighestBrush}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.38" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--
+        ═══════════════════════════════════════════════════════════
+        Btn.Small / Btn.Medium / Btn.Large — أحجام قياسية
+        الاستخدام: لتوحيد ارتفاع الأزرار حسب السياق
+        ═══════════════════════════════════════════════════════════
+    -->
+    <Style
+        x:Key="Btn.Small"
+        BasedOn="{StaticResource Btn.Filled}"
+        TargetType="Button">
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Padding" Value="16,0" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeSmall}" />
+    </Style>
+
+    <Style
+        x:Key="Btn.Medium"
+        BasedOn="{StaticResource Btn.Filled}"
+        TargetType="Button">
+        <Setter Property="Height" Value="40" />
+    </Style>
+
+    <Style
+        x:Key="Btn.Large"
+        BasedOn="{StaticResource Btn.Filled}"
+        TargetType="Button">
+        <Setter Property="Height" Value="48" />
+        <Setter Property="Padding" Value="32,0" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeMedium}" />
+    </Style>
+
+    <!--
+        ═══════════════════════════════════════════════════════════
+        Btn.Icon — زر أيقونة فقط (32×32)
+        الاستخدام: تعديل، حذف، بحث في شريط الأدوات
+        ═══════════════════════════════════════════════════════════
+    -->
+    <Style x:Key="Btn.Icon" TargetType="Button">
+        <Setter Property="Width" Value="32" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Padding" Value="6" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border
+                        x:Name="Root"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="6">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource SurfaceContainerHighBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource SurfaceContainerHighestBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Root" Property="Opacity" Value="0.38" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  زر أيقونة للتعديل (أزرق)  -->
+    <Style
+        x:Key="Btn.Icon.Edit"
+        BasedOn="{StaticResource Btn.Icon}"
+        TargetType="Button">
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryMainBrush}" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{DynamicResource PrimaryXLightBrush}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--  زر أيقونة للحذف (أحمر)  -->
+    <Style
+        x:Key="Btn.Icon.Delete"
+        BasedOn="{StaticResource Btn.Icon}"
+        TargetType="Button">
+        <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{DynamicResource ErrorContainerBrush}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--  زر أيقونة للإغلاق (شفاف / رمادي)  -->
+    <Style
+        x:Key="Btn.Icon.Close"
+        BasedOn="{StaticResource Btn.Icon}"
+        TargetType="Button">
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+
+    <!--
+        ═══════════════════════════════════════════════════════════
+        Btn.OnAir — زر البث المباشر مع تأثير النبض
+        ═══════════════════════════════════════════════════════════
+    -->
+    <Style
+        x:Key="Btn.OnAir"
+        BasedOn="{StaticResource MaterialDesignRaisedButton}"
+        TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource OnAirBrush}" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Width" Value="140" />
+        <Setter Property="Height" Value="44" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="md:ButtonAssist.CornerRadius" Value="{StaticResource RadiusFull}" />
+        <Setter Property="md:ElevationAssist.Elevation" Value="Dp4" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Opacity" Value="0.85" />
+                <Setter Property="md:ElevationAssist.Elevation" Value="Dp8" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Opacity" Value="0.75" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.38" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--
+        ═══════════════════════════════════════════════════════════
+        Btn.Tab — تبويبات التنقل الأفقية (RadioButton)
+        ═══════════════════════════════════════════════════════════
+    -->
+    <Style x:Key="Btn.Tab" TargetType="RadioButton">
+        <Setter Property="Height" Value="38" />
+        <Setter Property="Padding" Value="18,0" />
+        <Setter Property="Margin" Value="2,0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border
+                        x:Name="Bd"
+                        Padding="{TemplateBinding Padding}"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="{StaticResource RadiusMedium}">
+                        <ContentPresenter VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SurfaceContainerHighBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SurfaceContainerHighestBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource PrimaryXLightBrush}" />
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource PrimaryDarkBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Opacity" Value="0.38" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style
+        x:Key="ToggleBtn.Icon"
+        BasedOn="{StaticResource MaterialDesignFlatToggleButton}"
+        TargetType="ToggleButton">
+        <Setter Property="Width" Value="40" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="Padding" Value="8" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        <Setter Property="md:ButtonAssist.CornerRadius" Value="{StaticResource RadiusLarge}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border
+                        x:Name="Root"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="{TemplateBinding md:ButtonAssist.CornerRadius}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource SurfaceContainerHighBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource PrimaryXLightBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource PrimaryMainBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Root" Property="Opacity" Value="0.38" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--
+        ═══════════════════════════════════════════════════════════
+        Btn.WindowControl — أزرار التحكم في النافذة (تصغير / تكبير)
+        ═══════════════════════════════════════════════════════════
+    -->
+    <Style
+        x:Key="Btn.WindowControl"
+        BasedOn="{StaticResource MaterialDesignFlatButton}"
+        TargetType="Button">
+        <Setter Property="Width" Value="36" />
+        <Setter Property="Height" Value="36" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        <Setter Property="md:ButtonAssist.CornerRadius" Value="{StaticResource RadiusMedium}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border
+                        x:Name="Root"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="{TemplateBinding md:ButtonAssist.CornerRadius}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource SurfaceContainerHighBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Root" Property="Opacity" Value="0.38" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--
+        ═══════════════════════════════════════════════════════════
+        Btn.WindowClose — زر إغلاق النافذة (لون أحمر عند التمرير)
+        ═══════════════════════════════════════════════════════════
+    -->
+    <Style
+        x:Key="Btn.WindowClose"
+        BasedOn="{StaticResource MaterialDesignFlatButton}"
+        TargetType="Button">
+        <Setter Property="Width" Value="36" />
+        <Setter Property="Height" Value="36" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        <Setter Property="md:ButtonAssist.CornerRadius" Value="{StaticResource RadiusMedium}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border
+                        x:Name="Root"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="{TemplateBinding md:ButtonAssist.CornerRadius}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource ErrorBrush}" />
+                            <Setter Property="Foreground" Value="White" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Root" Property="Opacity" Value="0.38" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--
+        ═══════════════════════════════════════════════════════════
+        Legacy aliases — للتوافق مع الكود القديم
+        ═══════════════════════════════════════════════════════════
+    -->
+    <Style
+        x:Key="Btn.Primary"
+        BasedOn="{StaticResource Btn.Filled}"
+        TargetType="Button" />
+    <Style
+        x:Key="Btn.Secondary"
+        BasedOn="{StaticResource Btn.Outlined}"
+        TargetType="Button" />
+    <Style
+        x:Key="Btn.Ghost"
+        BasedOn="{StaticResource Btn.Text}"
+        TargetType="Button" />
+    <Style
+        x:Key="Btn.Outline"
+        BasedOn="{StaticResource Btn.Outlined}"
+        TargetType="Button" />
+    <Style
+        x:Key="Btn.Error"
+        BasedOn="{StaticResource Btn.Danger}"
+        TargetType="Button" />
+
+</ResourceDictionary>

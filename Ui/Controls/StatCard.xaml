@@ -1,0 +1,52 @@
+<UserControl
+    x:Class="Ui.Controls.StatCard"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+    x:Name="Root">
+    <!--  MD3 Filled Card style for stats indicator  -->
+    <md:Card Padding="16,12" Style="{DynamicResource Card.Filled}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!--  Left-aligned Icon container with smooth rounding  -->
+            <Border
+                Grid.Column="0"
+                Width="48"
+                Height="48"
+                VerticalAlignment="Center"
+                Background="{Binding ElementName=Root, Path=IconBackground}"
+                CornerRadius="12">
+                <md:PackIcon
+                    Width="24"
+                    Height="24"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Foreground="{Binding ElementName=Root, Path=IconForeground}"
+                    Kind="{Binding ElementName=Root, Path=IconKind}" />
+            </Border>
+
+            <!--  Stats information area  -->
+            <StackPanel
+                Grid.Column="1"
+                Margin="12,0,0,0"
+                VerticalAlignment="Center">
+                <TextBlock
+                    FontSize="20"
+                    FontWeight="Bold"
+                    Foreground="{DynamicResource TextPrimaryBrush}"
+                    Style="{DynamicResource Type.Numeric.Large}"
+                    Text="{Binding ElementName=Root, Path=Value}" />
+                <TextBlock
+                    Margin="0,2,0,0"
+                    FontSize="12"
+                    Foreground="{DynamicResource TextSecondaryBrush}"
+                    Style="{DynamicResource Type.Caption}"
+                    Text="{Binding ElementName=Root, Path=Label}" />
+            </StackPanel>
+        </Grid>
+    </md:Card>
+</UserControl>

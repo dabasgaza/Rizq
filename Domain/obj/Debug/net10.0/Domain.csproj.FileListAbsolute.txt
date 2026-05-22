@@ -1,0 +1,14 @@
+D:\MyWork\Rizq\Domain\bin\Debug\net10.0\Domain.deps.json
+D:\MyWork\Rizq\Domain\bin\Debug\net10.0\Domain.dll
+D:\MyWork\Rizq\Domain\bin\Debug\net10.0\Domain.pdb
+D:\MyWork\Rizq\Domain\obj\Debug\net10.0\Domain.csproj.AssemblyReference.cache
+D:\MyWork\Rizq\Domain\obj\Debug\net10.0\Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\MyWork\Rizq\Domain\obj\Debug\net10.0\Domain.AssemblyInfoInputs.cache
+D:\MyWork\Rizq\Domain\obj\Debug\net10.0\Domain.AssemblyInfo.cs
+D:\MyWork\Rizq\Domain\obj\Debug\net10.0\Domain.csproj.CoreCompileInputs.cache
+D:\MyWork\Rizq\Domain\obj\Debug\net10.0\Domain.csproj.Fody.CopyLocal.cache
+D:\MyWork\Rizq\Domain\obj\Debug\net10.0\Domain.csproj.Fody.RuntimeCopyLocal.cache
+D:\MyWork\Rizq\Domain\obj\Debug\net10.0\Domain.dll
+D:\MyWork\Rizq\Domain\obj\Debug\net10.0\refint\Domain.dll
+D:\MyWork\Rizq\Domain\obj\Debug\net10.0\Domain.pdb
+D:\MyWork\Rizq\Domain\obj\Debug\net10.0\ref\Domain.dll

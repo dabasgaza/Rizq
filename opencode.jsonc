@@ -1,0 +1,28 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": ["context-mode"],
+  "mcp": {
+    "filesystem": {
+      "type": "local",
+      "enabled": true,
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "D:\\MyWork\\Rizq"
+      ]
+    },
+    "sqlserver": {
+      "type": "local",
+      "enabled": true,
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-mssql"
+      ],
+      "env": {
+        "MSSQL_CONNECTION_STRING": "Server=localhost;Database=Rizq;Trusted_Connection=True;TrustServerCertificate=True;"
+      }
+    }
+  }
+}

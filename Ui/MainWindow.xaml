@@ -1,0 +1,496 @@
+<Window
+    x:Class="Ui.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:pages="clr-namespace:Ui.Pages"
+    Title="Rizq - نظام إدارة الأعمال"
+    Width="1280"
+    Height="800"
+    MinWidth="1024"
+    MinHeight="700"
+    Style="{StaticResource window.Base}"
+    WindowStartupLocation="CenterScreen"
+    WindowStyle="None">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome
+            CaptionHeight="40"
+            CornerRadius="0"
+            ResizeBorderThickness="8"
+            UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40" />
+            <RowDefinition Height="64" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!--  ════════ Title Bar (Modern MD3 Seamless Title Bar) ════════  -->
+        <Border
+            Grid.Row="0"
+            Background="{DynamicResource SurfaceContainerLowBrush}"
+            BorderThickness="0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <!--  App Logo & Brand Title  -->
+                <StackPanel
+                    Grid.Column="0"
+                    Margin="16,0"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal">
+                    <md:PackIcon
+                        Width="16"
+                        Height="16"
+                        Margin="0,0,8,0"
+                        VerticalAlignment="Center"
+                        Foreground="{DynamicResource PrimaryMainBrush}"
+                        Kind="Shopping" />
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        FontSize="{DynamicResource FontSizeInput}"
+                        FontWeight="Bold"
+                        Foreground="{DynamicResource TextPrimaryBrush}"
+                        Text="Rizq" />
+                </StackPanel>
+
+                <!--  Window Controls  -->
+                <StackPanel
+                    Grid.Column="2"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal">
+                    <Button
+                        Margin="0,0,4,0"
+                        Click="MinimizeBtn_Click"
+                        Style="{DynamicResource Btn.WindowControl}"
+                        WindowChrome.IsHitTestVisibleInChrome="True">
+                        <Path
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Data="M0,5 L10,5"
+                            Stroke="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
+                            StrokeThickness="1.2" />
+                    </Button>
+                    <Button
+                        x:Name="MaximizeBtn"
+                        Margin="0,0,4,0"
+                        Click="MaximizeBtn_Click"
+                        Style="{DynamicResource Btn.WindowControl}"
+                        WindowChrome.IsHitTestVisibleInChrome="True">
+                        <Grid>
+                            <Rectangle
+                                x:Name="MaxIcon"
+                                Width="10"
+                                Height="10"
+                                Fill="Transparent"
+                                Stroke="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
+                                StrokeThickness="1.2" />
+                            <Path
+                                x:Name="RestoreIcon"
+                                Data="M2,4 L2,0 L10,0 L10,8 L6,8 L6,10 L0,10 L0,2 Z"
+                                Fill="Transparent"
+                                Stroke="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
+                                StrokeThickness="1.2"
+                                Visibility="Collapsed" />
+                        </Grid>
+                    </Button>
+                    <Button
+                        Margin="0,0,12,0"
+                        Click="CloseBtn_Click"
+                        Style="{DynamicResource Btn.WindowClose}"
+                        WindowChrome.IsHitTestVisibleInChrome="True">
+                        <Path
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Data="M0,0 L10,10 M10,0 L0,10"
+                            Stroke="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
+                            StrokeThickness="1.2" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!--  ════════ Toolbar Header (MD3 Flat Top App Bar / Toolbar) ════════  -->
+        <Border
+            Grid.Row="1"
+            Background="{DynamicResource SurfaceContainerLowBrush}"
+            BorderThickness="0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="80" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border
+                    Grid.Column="1"
+                    Padding="24,0"
+                    BorderThickness="0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Orientation="Horizontal">
+                            <Border
+                                Width="40"
+                                Height="40"
+                                Background="{DynamicResource PrimaryContainerBrush}"
+                                CornerRadius="12">
+                                <md:PackIcon
+                                    x:Name="ViewIcon"
+                                    Width="24"
+                                    Height="24"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Foreground="{DynamicResource OnPrimaryContainerBrush}"
+                                    Kind="ViewDashboard" />
+                            </Border>
+                            <TextBlock
+                                x:Name="ViewTitle"
+                                Margin="16,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="{DynamicResource FontSizeHeadline}"
+                                FontWeight="Bold"
+                                Foreground="{DynamicResource TextPrimaryBrush}"
+                                Text="لوحة التحكم" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Orientation="Horizontal">
+                            <Button
+                                x:Name="ZoomOutBtn"
+                                Width="40"
+                                Height="40"
+                                Margin="2,0"
+                                Click="ZoomOutBtn_Click"
+                                Style="{DynamicResource Btn.Icon}"
+                                ToolTip="تصغير الخط">
+                                <md:PackIcon
+                                    Width="18"
+                                    Height="18"
+                                    Foreground="{DynamicResource TextSecondaryBrush}"
+                                    Kind="FormatFontSizeDecrease" />
+                            </Button>
+                            <Border
+                                Height="24"
+                                Margin="6,0"
+                                Padding="10,0"
+                                Background="{DynamicResource SurfaceVariantBrush}"
+                                CornerRadius="12">
+                                <TextBlock
+                                    x:Name="ZoomLevel"
+                                    VerticalAlignment="Center"
+                                    FontSize="{DynamicResource FontSizeSmall}"
+                                    FontWeight="SemiBold"
+                                    Foreground="{DynamicResource OnSurfaceVariantBrush}"
+                                    Text="100%" />
+                            </Border>
+                            <Button
+                                x:Name="ZoomInBtn"
+                                Width="40"
+                                Height="40"
+                                Margin="2,0"
+                                Click="ZoomInBtn_Click"
+                                Style="{DynamicResource Btn.Icon}"
+                                ToolTip="تكبير الخط">
+                                <md:PackIcon
+                                    Width="22"
+                                    Height="22"
+                                    Foreground="{DynamicResource TextSecondaryBrush}"
+                                    Kind="FormatFontSizeIncrease" />
+                            </Button>
+                            <Border
+                                Width="1"
+                                Height="20"
+                                Margin="12,0"
+                                Background="{DynamicResource DividerBrush}" />
+                            <Button
+                                x:Name="ThemeToggleBtn"
+                                Width="40"
+                                Height="40"
+                                Click="ThemeToggleBtn_Click"
+                                Style="{DynamicResource Btn.Icon}"
+                                ToolTip="تبديل الوضع">
+                                <md:PackIcon
+                                    x:Name="ThemeIcon"
+                                    Width="20"
+                                    Height="20"
+                                    Foreground="{DynamicResource TextSecondaryBrush}"
+                                    Kind="WeatherNight" />
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!--  ════════ Content ════════  -->
+        <md:DialogHost Grid.Row="2" Identifier="RootDialog">
+            <Grid>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="80" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!--  NavRail (MD3 Navigation Rail)  -->
+                    <Border Grid.Column="0" Style="{DynamicResource NavRail.Container}">
+                        <ScrollViewer VerticalScrollBarVisibility="Hidden">
+                            <StackPanel Margin="0,16,0,0">
+                                <!--  Logo  -->
+                                <Border
+                                    Margin="0,0,0,16"
+                                    Style="{DynamicResource NavRail.Logo}"
+                                    ToolTip="ريزق - نظام إدارة الأعمال">
+                                    <md:PackIcon
+                                        Width="22"
+                                        Height="22"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Foreground="White"
+                                        Kind="Shopping" />
+                                </Border>
+
+                                <!--  قسم القائمة  -->
+                                <TextBlock Style="{DynamicResource NavRail.SectionHeader}" Text="القائمة" />
+                                <RadioButton
+                                    x:Name="RB_Dashboard"
+                                    Uid="Dashboard"
+                                    HorizontalAlignment="Center"
+                                    Checked="NavRail_Checked"
+                                    GroupName="Nav"
+                                    Style="{DynamicResource NavRail.Item}"
+                                    Tag="لوحة التحكم"
+                                    ToolTip="لوحة التحكم">
+                                    <md:PackIcon Width="24" Kind="ViewDashboard" />
+                                </RadioButton>
+                                <RadioButton
+                                    Uid="Products"
+                                    HorizontalAlignment="Center"
+                                    Checked="NavRail_Checked"
+                                    GroupName="Nav"
+                                    Style="{DynamicResource NavRail.Item}"
+                                    Tag="المنتجات"
+                                    ToolTip="إدارة المنتجات والمخزون">
+                                    <md:PackIcon Width="24" Kind="Package" />
+                                </RadioButton>
+                                <RadioButton
+                                    Uid="Customers"
+                                    HorizontalAlignment="Center"
+                                    Checked="NavRail_Checked"
+                                    GroupName="Nav"
+                                    Style="{DynamicResource NavRail.Item}"
+                                    Tag="العملاء"
+                                    ToolTip="إدارة العملاء والديون">
+                                    <md:PackIcon Width="24" Kind="AccountGroup" />
+                                </RadioButton>
+                                <RadioButton
+                                    Uid="Suppliers"
+                                    HorizontalAlignment="Center"
+                                    Checked="NavRail_Checked"
+                                    GroupName="Nav"
+                                    Style="{DynamicResource NavRail.Item}"
+                                    Tag="الموردين"
+                                    ToolTip="إدارة الموردين والمستحقات">
+                                    <md:PackIcon Width="24" Kind="TruckDelivery" />
+                                </RadioButton>
+                                <RadioButton
+                                    Uid="Sales"
+                                    HorizontalAlignment="Center"
+                                    Checked="NavRail_Checked"
+                                    GroupName="Nav"
+                                    Style="{DynamicResource NavRail.Item}"
+                                    Tag="المبيعات"
+                                    ToolTip="سجل المبيعات والفواتير">
+                                    <md:PackIcon Width="24" Kind="Cart" />
+                                </RadioButton>
+                                <RadioButton
+                                    Uid="PurchaseOrders"
+                                    HorizontalAlignment="Center"
+                                    Checked="NavRail_Checked"
+                                    GroupName="Nav"
+                                    Style="{DynamicResource NavRail.Item}"
+                                    Tag="المشتريات"
+                                    ToolTip="سجل فواتير المشتريات">
+                                    <md:PackIcon Width="24" Kind="CartArrowDown" />
+                                </RadioButton>
+
+                                <Separator Style="{DynamicResource NavRail.Divider}" />
+
+                                <!--  قسم المالية  -->
+                                <TextBlock Style="{DynamicResource NavRail.SectionHeader}" Text="المالية" />
+                                <RadioButton
+                                    Uid="Expenses"
+                                    HorizontalAlignment="Center"
+                                    Checked="NavRail_Checked"
+                                    GroupName="Nav"
+                                    Style="{DynamicResource NavRail.Item}"
+                                    Tag="المصروفات"
+                                    ToolTip="تسجيل المصروفات اليومية">
+                                    <md:PackIcon Width="24" Kind="CashMultiple" />
+                                </RadioButton>
+
+                                <Separator Style="{DynamicResource NavRail.Divider}" />
+
+                                <!--  قسم الإعدادات  -->
+                                <TextBlock Style="{DynamicResource NavRail.SectionHeader}" Text="الإعدادات" />
+                                <RadioButton
+                                    Uid="Settings"
+                                    HorizontalAlignment="Center"
+                                    Checked="NavRail_Checked"
+                                    GroupName="Nav"
+                                    Style="{DynamicResource NavRail.Item}"
+                                    Tag="الإعدادات"
+                                    ToolTip="إعدادات النظام والمستخدم">
+                                    <md:PackIcon Width="24" Kind="Cog" />
+                                </RadioButton>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+
+                    <!--  Main Content Island (Floating Card Layout)  -->
+                    <Border
+                        Grid.Column="1"
+                        Margin="16,0,16,16"
+                        Background="{DynamicResource SurfaceBrush}"
+                        BorderBrush="{DynamicResource SurfaceVariantBrush}"
+                        BorderThickness="1"
+                        ClipToBounds="True"
+                        CornerRadius="24">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="32" />
+                            </Grid.RowDefinitions>
+
+                            <!--  Content area with smooth Page Transitions  -->
+                            <ScrollViewer
+                                Grid.Row="0"
+                                Padding="24"
+                                VerticalScrollBarVisibility="Auto">
+                                <Grid x:Name="PageContainer">
+                                    <Grid.Resources>
+                                        <Style TargetType="UserControl">
+                                            <Style.Triggers>
+                                                <Trigger Property="Visibility" Value="Visible">
+                                                    <Trigger.EnterActions>
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <DoubleAnimation
+                                                                    Storyboard.TargetProperty="Opacity"
+                                                                    From="0.0"
+                                                                    To="1.0"
+                                                                    Duration="0:0:0.35">
+                                                                    <DoubleAnimation.EasingFunction>
+                                                                        <QuadraticEase EasingMode="EaseOut" />
+                                                                    </DoubleAnimation.EasingFunction>
+                                                                </DoubleAnimation>
+                                                                <DoubleAnimation
+                                                                    Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                                                    From="15"
+                                                                    To="0"
+                                                                    Duration="0:0:0.35">
+                                                                    <DoubleAnimation.EasingFunction>
+                                                                        <QuadraticEase EasingMode="EaseOut" />
+                                                                    </DoubleAnimation.EasingFunction>
+                                                                </DoubleAnimation>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </Trigger.EnterActions>
+                                                </Trigger>
+                                            </Style.Triggers>
+                                            <Setter Property="RenderTransform">
+                                                <Setter.Value>
+                                                    <TranslateTransform Y="0" />
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </Grid.Resources>
+                                </Grid>
+                            </ScrollViewer>
+
+                            <!--  Status Bar (Minimalist with Pulsing Glow Dot)  -->
+                            <Border
+                                Grid.Row="1"
+                                Padding="24,0"
+                                Background="Transparent"
+                                BorderBrush="{DynamicResource SurfaceVariantBrush}"
+                                BorderThickness="0,1,0,0">
+                                <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                                    <Grid
+                                        Width="16"
+                                        Height="16"
+                                        VerticalAlignment="Center">
+                                        <!--  Glow Ring Animation  -->
+                                        <Ellipse
+                                            x:Name="GlowRing"
+                                            Width="8"
+                                            Height="8"
+                                            Fill="{DynamicResource SuccessBrush}"
+                                            Opacity="0.4"
+                                            RenderTransformOrigin="0.5,0.5">
+                                            <Ellipse.RenderTransform>
+                                                <ScaleTransform ScaleX="1" ScaleY="1" />
+                                            </Ellipse.RenderTransform>
+                                            <Ellipse.Triggers>
+                                                <EventTrigger RoutedEvent="Loaded">
+                                                    <BeginStoryboard>
+                                                        <Storyboard RepeatBehavior="Forever">
+                                                            <DoubleAnimation
+                                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                                                From="1"
+                                                                To="2.5"
+                                                                Duration="0:0:1.8" />
+                                                            <DoubleAnimation
+                                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                                                From="1"
+                                                                To="2.5"
+                                                                Duration="0:0:1.8" />
+                                                            <DoubleAnimation
+                                                                Storyboard.TargetProperty="Opacity"
+                                                                From="0.5"
+                                                                To="0.0"
+                                                                Duration="0:0:1.8" />
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </EventTrigger>
+                                            </Ellipse.Triggers>
+                                        </Ellipse>
+                                        <!--  Central Solid Dot  -->
+                                        <Ellipse
+                                            Width="8"
+                                            Height="8"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            Fill="{DynamicResource SuccessBrush}" />
+                                    </Grid>
+                                    <TextBlock
+                                        Margin="8,0,0,0"
+                                        VerticalAlignment="Center"
+                                        FontSize="{DynamicResource FontSizeCaption}"
+                                        FontWeight="Medium"
+                                        Foreground="{DynamicResource TextSecondaryBrush}"
+                                        Text="النظام يعمل بكفاءة" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <!--  ════════ Centered Snackbar (Toaster) ════════  -->
+                    <md:Snackbar
+                        x:Name="GlobalSnackbar"
+                        Grid.Column="1"
+                        Margin="16,0,16,24"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Bottom"
+                        MessageQueue="{x:Null}" />
+                </Grid>
+            </Grid>
+        </md:DialogHost>
+    </Grid>
+</Window>

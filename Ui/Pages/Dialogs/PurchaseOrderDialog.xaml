@@ -1,0 +1,195 @@
+<UserControl
+    x:Class="Ui.Pages.Dialogs.PurchaseOrderDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+    x:Name="DialogRoot">
+    <StackPanel Width="900" Margin="24">
+        <TextBlock
+            Margin="0,0,0,24"
+            Style="{DynamicResource Txt.Headline}"
+            Text="فاتورة شراء جديدة" />
+
+        <!--  Supplier + Date + Payment row  -->
+        <Grid Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="180" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="180" />
+            </Grid.ColumnDefinitions>
+
+            <ComboBox
+                Grid.Column="0"
+                md:HintAssist.Hint="اختر المورد"
+                DisplayMemberPath="Name"
+                ItemsSource="{Binding Suppliers, ElementName=DialogRoot}"
+                SelectedValue="{Binding SupplierId}"
+                SelectedValuePath="Id"
+                Style="{DynamicResource Cmb.Outlined}" />
+
+            <DatePicker
+                Grid.Column="2"
+                md:HintAssist.Hint="التاريخ"
+                SelectedDate="{Binding OrderDate}"
+                Style="{DynamicResource MaterialDesignDatePicker}" />
+
+            <ComboBox
+                Grid.Column="4"
+                md:HintAssist.Hint="حالة الدفع"
+                SelectedValue="{Binding IsPaid}"
+                Style="{DynamicResource Cmb.Outlined}">
+                <ComboBoxItem Content="مدفوعة (نقدي)" Tag="true" />
+                <ComboBoxItem Content="غير مدفوعة (آجل)" Tag="false" />
+            </ComboBox>
+        </Grid>
+
+        <!--  Line Items DataGrid  -->
+        <DataGrid
+            x:Name="ItemsGrid"
+            MinHeight="250"
+            MaxHeight="400"
+            Margin="0,0,0,12"
+            AutoGenerateColumns="False"
+            CanUserAddRows="False"
+            CanUserDeleteRows="False"
+            CellStyle="{DynamicResource Grid.Cell}"
+            ColumnHeaderStyle="{DynamicResource Grid.Header}"
+            HeadersVisibility="Column"
+            RowStyle="{DynamicResource Grid.Row}"
+            Style="{DynamicResource Grid.Base}">
+            <DataGrid.Columns>
+                <!--  Product Selector  -->
+                <DataGridTemplateColumn Width="*" Header="المنتج">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <ComboBox
+                                DisplayMemberPath="Name"
+                                ItemsSource="{Binding Products, ElementName=DialogRoot}"
+                                SelectedValue="{Binding ProductId}"
+                                SelectedValuePath="Id"
+                                SelectionChanged="ProductCombo_SelectionChanged"
+                                Style="{DynamicResource Cmb.Inline}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <!--  Quantity  -->
+                <DataGridTextColumn
+                    Width="80"
+                    Binding="{Binding Quantity, UpdateSourceTrigger=PropertyChanged}"
+                    CellStyle="{StaticResource DataGrid.Cell.Center}"
+                    Header="الكمية"
+                    HeaderStyle="{StaticResource DataGrid.ColumnHeader.Center}" />
+
+                <!--  Cost Price  -->
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding UnitPrice, StringFormat='{}{0:N2}', UpdateSourceTrigger=PropertyChanged}"
+                    CellStyle="{StaticResource DataGrid.Cell.Center}"
+                    Header="سعر الشراء"
+                    HeaderStyle="{StaticResource DataGrid.ColumnHeader.Center}" />
+
+                <!--  Batch Number  -->
+                <DataGridTextColumn
+                    Width="120"
+                    Binding="{Binding BatchNo, UpdateSourceTrigger=PropertyChanged}"
+                    CellStyle="{StaticResource DataGrid.Cell.Center}"
+                    Header="رقم التشغيلة"
+                    HeaderStyle="{StaticResource DataGrid.ColumnHeader.Center}" />
+
+                <!--  Production Date  -->
+                <DataGridTemplateColumn Width="130" Header="تاريخ الإنتاج">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <DatePicker
+                                SelectedDate="{Binding ProductionDate, UpdateSourceTrigger=PropertyChanged}"
+                                Style="{DynamicResource MaterialDesignDatePicker}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <!--  Expiry Date  -->
+                <DataGridTemplateColumn Width="130" Header="تاريخ الانتهاء">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <DatePicker
+                                SelectedDate="{Binding ExpiryDate, UpdateSourceTrigger=PropertyChanged}"
+                                Style="{DynamicResource MaterialDesignDatePicker}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <!--  Line Total  -->
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding LineTotal, Mode=OneWay, StringFormat='{}{0:N2}'}"
+                    CellStyle="{StaticResource DataGrid.Cell.Center}"
+                    Header="الإجمالي"
+                    HeaderStyle="{StaticResource DataGrid.ColumnHeader.Center}"
+                    IsReadOnly="True" />
+
+                <!--  Delete Action  -->
+                <DataGridTemplateColumn Width="60" Header="">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button
+                                Click="RemoveItemBtn_Click"
+                                Style="{DynamicResource Btn.Icon.Delete}"
+                                Tag="{Binding}">
+                                <md:PackIcon Width="18" Height="18" Kind="Delete" />
+                            </Button>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!--  Add item button  -->
+        <Button
+            Margin="0,0,0,16"
+            HorizontalAlignment="Left"
+            Click="AddItemBtn_Click"
+            Content="+ إضافة صنف"
+            Style="{DynamicResource Btn.Outlined}" />
+
+        <!--  Totals row  -->
+        <Grid Margin="0,0,0,24" HorizontalAlignment="Left">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="120" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="120" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBlock
+                Grid.Row="0"
+                Grid.Column="0"
+                FontSize="16"
+                FontWeight="Bold"
+                Text="الإجمالي النهائي" />
+            <TextBlock
+                x:Name="TotalText"
+                Grid.Row="0"
+                Grid.Column="2"
+                FontSize="16"
+                FontWeight="Bold"
+                Text="0.00" />
+        </Grid>
+
+        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+            <Button
+                Margin="0,0,12,0"
+                Click="SaveBtn_Click"
+                Content="حفظ الفاتورة"
+                Style="{DynamicResource Btn.Filled}" />
+            <Button
+                Click="CancelBtn_Click"
+                Content="إلغاء"
+                Style="{DynamicResource Btn.Outlined}" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

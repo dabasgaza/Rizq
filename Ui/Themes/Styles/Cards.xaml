@@ -1,0 +1,168 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes">
+
+    <!--  Default Card (Elevated Dp1)  -->
+    <Style
+        x:Key="Card.Default"
+        BasedOn="{StaticResource {x:Type md:Card}}"
+        TargetType="md:Card">
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Padding" Value="16" />
+        <Setter Property="UniformCornerRadius" Value="12" />
+        <Setter Property="md:ElevationAssist.Elevation" Value="Dp1" />
+    </Style>
+
+    <!--  Flat Card (No shadow, plain container)  -->
+    <Style
+        x:Key="Card.Flat"
+        BasedOn="{StaticResource {x:Type md:Card}}"
+        TargetType="md:Card">
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Padding" Value="16" />
+        <Setter Property="UniformCornerRadius" Value="12" />
+        <Setter Property="md:ElevationAssist.Elevation" Value="Dp0" />
+    </Style>
+
+    <!--  MD3 Elevated Card  -->
+    <Style
+        x:Key="Card.Elevated"
+        BasedOn="{StaticResource {x:Type md:Card}}"
+        TargetType="md:Card">
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Padding" Value="16" />
+        <Setter Property="UniformCornerRadius" Value="12" />
+        <Setter Property="md:ElevationAssist.Elevation" Value="Dp2" />
+    </Style>
+
+    <!--  Stat Card  -->
+    <Style
+        x:Key="Card.Stat"
+        BasedOn="{StaticResource {x:Type md:Card}}"
+        TargetType="md:Card">
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Padding" Value="16,12" />
+        <Setter Property="UniformCornerRadius" Value="12" />
+        <Setter Property="md:ElevationAssist.Elevation" Value="Dp1" />
+    </Style>
+
+    <!--  Form Container Card  -->
+    <Style
+        x:Key="Card.Form"
+        BasedOn="{StaticResource {x:Type md:Card}}"
+        TargetType="md:Card">
+        <Setter Property="Margin" Value="24" />
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+        <Setter Property="UniformCornerRadius" Value="16" />
+        <Setter Property="md:ElevationAssist.Elevation" Value="Dp3" />
+    </Style>
+
+    <!--  Alert and Status Cards (using Border)  -->
+    <Style x:Key="Card.Info" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource InfoLightBrush}" />
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusLarge}" />
+        <Setter Property="Padding" Value="16,12" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InfoBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+
+    <Style x:Key="Card.Warning" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource WarningLightBrush}" />
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusLarge}" />
+        <Setter Property="Padding" Value="16,12" />
+        <Setter Property="BorderBrush" Value="{DynamicResource WarningBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+
+    <Style x:Key="Card.Success" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource SuccessLightBrush}" />
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusLarge}" />
+        <Setter Property="Padding" Value="16,12" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+
+    <Style x:Key="Card.Error" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource ErrorLightBrush}" />
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusLarge}" />
+        <Setter Property="Padding" Value="16,12" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ErrorBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+
+    <!--  Stat Icon Borders  -->
+    <Style x:Key="StatIcon.Primary" TargetType="Border">
+        <Setter Property="Width" Value="48" />
+        <Setter Property="Height" Value="48" />
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusLarge}" />
+        <Setter Property="Background" Value="{DynamicResource PrimaryXLightBrush}" />
+    </Style>
+
+    <Style x:Key="StatIcon.Success" TargetType="Border">
+        <Setter Property="Width" Value="48" />
+        <Setter Property="Height" Value="48" />
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusLarge}" />
+        <Setter Property="Background" Value="{DynamicResource SuccessLightBrush}" />
+    </Style>
+
+    <Style x:Key="StatIcon.Warning" TargetType="Border">
+        <Setter Property="Width" Value="48" />
+        <Setter Property="Height" Value="48" />
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusLarge}" />
+        <Setter Property="Background" Value="{DynamicResource WarningLightBrush}" />
+    </Style>
+
+    <Style x:Key="StatIcon.Info" TargetType="Border">
+        <Setter Property="Width" Value="48" />
+        <Setter Property="Height" Value="48" />
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusLarge}" />
+        <Setter Property="Background" Value="{DynamicResource InfoLightBrush}" />
+    </Style>
+
+    <!--  Window Footer Styles  -->
+    <Style x:Key="Window.Footer" TargetType="Border">
+        <Setter Property="Padding" Value="24,20" />
+        <Setter Property="BorderThickness" Value="0,1,0,0" />
+        <Setter Property="CornerRadius" Value="0,0,16,0" />
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource DividerBrush}" />
+    </Style>
+
+    <Style x:Key="Footer.Form" TargetType="Border">
+        <Setter Property="Padding" Value="28,20" />
+        <Setter Property="Background" Value="{DynamicResource SurfaceContainerHighBrush}" />
+        <Setter Property="CornerRadius" Value="0,0,16,16" />
+    </Style>
+
+    <!--  MD3 Filled Card (No Shadow, SurfaceContainerHighest Background)  -->
+    <Style
+        x:Key="Card.Filled"
+        BasedOn="{StaticResource {x:Type md:Card}}"
+        TargetType="md:Card">
+        <Setter Property="Background" Value="{DynamicResource SurfaceContainerHighestBrush}" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Padding" Value="16" />
+        <Setter Property="UniformCornerRadius" Value="12" />
+        <Setter Property="md:ElevationAssist.Elevation" Value="Dp0" />
+    </Style>
+
+    <!--  MD3 Outlined Card (No Shadow, OutlineVariant Border)  -->
+    <Style
+        x:Key="Card.Outlined"
+        BasedOn="{StaticResource {x:Type md:Card}}"
+        TargetType="md:Card">
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource OutlineVariantBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Padding" Value="16" />
+        <Setter Property="UniformCornerRadius" Value="12" />
+        <Setter Property="md:ElevationAssist.Elevation" Value="Dp0" />
+    </Style>
+
+</ResourceDictionary>

@@ -1,0 +1,148 @@
+<UserControl
+    x:Class="Ui.Pages.Dialogs.ProductDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+    Background="{DynamicResource OnPrimaryBrush}">
+    <StackPanel Width="500" Margin="24">
+        <TextBlock
+            Margin="0,0,0,24"
+            Style="{DynamicResource Txt.Headline}"
+            Text="بيانات المنتج" />
+
+        <TextBox
+            Margin="0,0,0,16"
+            md:HintAssist.Hint="اسم المنتج"
+            Style="{DynamicResource TxtInput.Outlined}"
+            Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
+
+        <TextBox
+            Margin="0,0,0,16"
+            md:HintAssist.Hint="الباركود"
+            Style="{DynamicResource TxtInput.Outlined}"
+            Text="{Binding Barcode, UpdateSourceTrigger=PropertyChanged}" />
+
+        <!--  Category selection with Quick Add button  -->
+        <Grid Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <ComboBox
+                x:Name="CategoryCombo"
+                Grid.Column="0"
+                md:HintAssist.Hint="الفئة"
+                DisplayMemberPath="Name"
+                SelectedValue="{Binding CategoryId}"
+                SelectedValuePath="Id"
+                Style="{DynamicResource Cmb.Outlined}" />
+            <Button
+                Grid.Column="2"
+                Width="56"
+                Height="56"
+                Padding="0"
+                Click="AddCategoryBtn_Click"
+                Style="{DynamicResource Btn.Outlined}"
+                ToolTip="إضافة فئة جديدة">
+                <md:PackIcon
+                    Width="24"
+                    Height="24"
+                    Kind="Plus" />
+            </Button>
+        </Grid>
+
+        <!--  Inline Quick Add Category Form  -->
+        <Grid
+            x:Name="QuickAddCategoryGrid"
+            Margin="0,0,0,16"
+            Visibility="Collapsed">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox
+                x:Name="NewCategoryNameTextBox"
+                Grid.Column="0"
+                md:HintAssist.Hint="اسم الفئة الجديدة"
+                Style="{DynamicResource TxtInput.Outlined}" />
+            <Button
+                Grid.Column="2"
+                Width="56"
+                Height="56"
+                Padding="0"
+                Click="SaveNewCategoryBtn_Click"
+                Style="{DynamicResource Btn.Filled}"
+                ToolTip="حفظ الفئة">
+                <md:PackIcon
+                    Width="24"
+                    Height="24"
+                    Kind="Check" />
+            </Button>
+            <Button
+                Grid.Column="4"
+                Width="56"
+                Height="56"
+                Padding="0"
+                Click="CancelNewCategoryBtn_Click"
+                Style="{DynamicResource Btn.Outlined}"
+                ToolTip="إلغاء">
+                <md:PackIcon
+                    Width="24"
+                    Height="24"
+                    Kind="Close" />
+            </Button>
+        </Grid>
+
+        <Grid Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBox
+                Grid.Column="0"
+                md:HintAssist.Hint="سعر البيع"
+                Style="{DynamicResource TxtInput.Outlined}"
+                Text="{Binding SellPrice, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBox
+                Grid.Column="2"
+                md:HintAssist.Hint="سعر التكلفة"
+                Style="{DynamicResource TxtInput.Outlined}"
+                Text="{Binding CostPrice, UpdateSourceTrigger=PropertyChanged}" />
+        </Grid>
+
+        <Grid Margin="0,0,0,24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBox
+                Grid.Column="0"
+                md:HintAssist.Hint="المخزون الحالي"
+                Style="{DynamicResource TxtInput.Outlined}"
+                Text="{Binding CurrentStock, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBox
+                Grid.Column="2"
+                md:HintAssist.Hint="الحد الأدنى"
+                Style="{DynamicResource TxtInput.Outlined}"
+                Text="{Binding MinStock, UpdateSourceTrigger=PropertyChanged}" />
+        </Grid>
+
+        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+            <Button
+                Margin="0,0,12,0"
+                Click="SaveBtn_Click"
+                Content="حفظ"
+                Style="{DynamicResource Btn.Filled}" />
+            <Button
+                Click="CancelBtn_Click"
+                Content="إلغاء"
+                Style="{DynamicResource Btn.Outlined}" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

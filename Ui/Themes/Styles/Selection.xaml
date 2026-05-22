@@ -1,0 +1,80 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes">
+
+    <Style
+        x:Key="Chk.Default"
+        BasedOn="{StaticResource MaterialDesignCheckBox}"
+        TargetType="CheckBox">
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Padding" Value="8,0" />
+        <Setter Property="md:CheckBoxAssist.CheckBoxSize" Value="20" />
+    </Style>
+
+    <Style
+        x:Key="Chk.Error"
+        BasedOn="{StaticResource MaterialDesignCheckBox}"
+        TargetType="CheckBox">
+        <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="md:CheckBoxAssist.CheckBoxSize" Value="20" />
+    </Style>
+
+    <Style
+        x:Key="Chk.Primary"
+        BasedOn="{StaticResource MaterialDesignCheckBox}"
+        TargetType="CheckBox">
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryMainBrush}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="md:CheckBoxAssist.CheckBoxSize" Value="20" />
+    </Style>
+
+    <Style
+        x:Key="Rad.Default"
+        BasedOn="{StaticResource MaterialDesignRadioButton}"
+        TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Padding" Value="8,0" />
+        <Setter Property="md:RadioButtonAssist.RadioButtonSize" Value="20" />
+    </Style>
+
+    <Style
+        x:Key="Rad.Error"
+        BasedOn="{StaticResource MaterialDesignRadioButton}"
+        TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="md:RadioButtonAssist.RadioButtonSize" Value="20" />
+    </Style>
+
+    <Style
+        x:Key="Rad.Primary"
+        BasedOn="{StaticResource MaterialDesignRadioButton}"
+        TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryMainBrush}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="md:RadioButtonAssist.RadioButtonSize" Value="20" />
+    </Style>
+
+    <Style
+        x:Key="Sw.Default"
+        BasedOn="{StaticResource MaterialDesignFlatToggleButton}"
+        TargetType="ToggleButton">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="md:ToggleButtonAssist.SwitchTrackOnBackground" Value="{DynamicResource PrimaryMainBrush}" />
+        <Setter Property="md:ToggleButtonAssist.SwitchTrackOffBackground" Value="{DynamicResource SurfaceVariantBrush}" />
+    </Style>
+
+    <Style
+        x:Key="Sw.Error"
+        BasedOn="{StaticResource MaterialDesignFlatToggleButton}"
+        TargetType="ToggleButton">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="md:ToggleButtonAssist.SwitchTrackOnBackground" Value="{DynamicResource ErrorBrush}" />
+        <Setter Property="md:ToggleButtonAssist.SwitchTrackOffBackground" Value="{DynamicResource SurfaceVariantBrush}" />
+    </Style>
+
+</ResourceDictionary>

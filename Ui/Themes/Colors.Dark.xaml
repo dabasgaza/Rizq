@@ -1,0 +1,279 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!--
+        ═══════════════════════════════════════════════════════════════
+        Material Design 3 — Dark Color Palette
+        Primary: #A8C7FA  |  Secondary: #BEC6DC  |  Tertiary: #7CD9D5
+        ═══════════════════════════════════════════════════════════════
+    -->
+
+    <!--  ── Primary Palette ──  -->
+    <Color x:Key="Primary">#FFA8C7FA</Color>
+    <Color x:Key="OnPrimary">#FF062E6F</Color>
+    <Color x:Key="PrimaryContainer">#FF0F3E91</Color>
+    <Color x:Key="OnPrimaryContainer">#FFD8E2FF</Color>
+
+    <Color x:Key="Primary50Color">#F5F8FE</Color>
+    <Color x:Key="Primary100Color">#E5EEFE</Color>
+    <Color x:Key="Primary200Color">#CFE0FC</Color>
+    <Color x:Key="Primary400Color">#B9D2FB</Color>
+    <Color x:Key="Primary500Color">#AFCBFA</Color>
+    <Color x:Key="Primary600Color">#A8C7FA</Color>
+    <Color x:Key="Primary700Color">#8FA9D5</Color>
+    <Color x:Key="Primary800Color">#7287AA</Color>
+    <Color x:Key="Primary900Color">#516078</Color>
+
+    <!--  ── Secondary Palette ──  -->
+    <Color x:Key="Secondary">#FFBEC6DC</Color>
+    <Color x:Key="OnSecondary">#FF283141</Color>
+    <Color x:Key="SecondaryContainer">#FF414A5A</Color>
+    <Color x:Key="OnSecondaryContainer">#FFDFE2F2</Color>
+
+    <Color x:Key="Secondary50Color">#F7F8FB</Color>
+    <Color x:Key="Secondary100Color">#ECEEF5</Color>
+    <Color x:Key="Secondary500Color">#C3CBDF</Color>
+    <Color x:Key="Secondary700Color">#A2A8BB</Color>
+
+    <!--  ── Tertiary ──  -->
+    <Color x:Key="Tertiary">#FF7CD9D5</Color>
+    <Color x:Key="OnTertiary">#FF003737</Color>
+    <Color x:Key="TertiaryContainer">#005050</Color>
+    <Color x:Key="OnTertiaryContainer">#CDF0F0</Color>
+
+    <!--  ── Error ──  -->
+    <Color x:Key="Error">#FFFFB4AB</Color>
+    <Color x:Key="OnError">#FF690005</Color>
+    <Color x:Key="ErrorContainer">#FF93000A</Color>
+    <Color x:Key="OnErrorContainer">#FFFFDAD6</Color>
+
+    <Color x:Key="ErrorLightColor">#93000A</Color>
+
+    <!--  ── Surface ──  -->
+    <Color x:Key="Surface">#FF111827</Color>
+    <Color x:Key="OnSurface">#FFE6EAF2</Color>
+    <Color x:Key="SurfaceVariant">#FF404754</Color>
+    <Color x:Key="OnSurfaceVariant">#FFC4C7CF</Color>
+
+    <!--  ── Surface Containers ──  -->
+    <Color x:Key="SurfaceContainerLowest">#0A1221</Color>
+    <Color x:Key="SurfaceContainerLow">#17202E</Color>
+    <Color x:Key="SurfaceContainer">#FF1B2432</Color>
+    <Color x:Key="SurfaceContainerHigh">#252E3D</Color>
+    <Color x:Key="SurfaceContainerHighest">#303948</Color>
+
+    <!--  ── Background / Foreground ──  -->
+    <Color x:Key="Background">#FF0B1220</Color>
+    <Color x:Key="OnBackground">#FFE6EAF2</Color>
+
+    <!--  ── Outline ──  -->
+    <Color x:Key="Outline">#FF8B91A0</Color>
+    <Color x:Key="OutlineVariant">#FF494D55</Color>
+
+    <!--  ── Inverse ──  -->
+    <Color x:Key="InverseSurface">#E1E2E9</Color>
+    <Color x:Key="InverseOnSurface">#2E3036</Color>
+    <Color x:Key="InversePrimary">#1259D4</Color>
+
+    <!--  ── Scrim / Shadow ──  -->
+    <Color x:Key="Scrim">#000000</Color>
+    <Color x:Key="Shadow">#000000</Color>
+
+    <!--  ── Semantic Colors ──  -->
+    <Color x:Key="SuccessColor">#81C784</Color>
+    <Color x:Key="SuccessDarkColor">#4CAF50</Color>
+    <Color x:Key="SuccessLightColor">#1B3D1E</Color>
+    <Color x:Key="WarningColor">#FFB74D</Color>
+    <Color x:Key="WarningDarkColor">#FF9800</Color>
+    <Color x:Key="WarningLightColor">#3D2E00</Color>
+    <Color x:Key="InfoColor">#4FC3F7</Color>
+    <Color x:Key="InfoLightColor">#002F3D</Color>
+    <Color x:Key="OnAirColor">#EF5350</Color>
+    <Color x:Key="OnAirGlowColor">#FF5252</Color>
+
+    <!--
+        ═══════════════════════════════════════════════════════════════
+        Typography & Spacing Tokens (same as Light)
+        ═══════════════════════════════════════════════════════════════
+    -->
+    <sys:Double x:Key="FontSizeTiny">9</sys:Double>
+    <sys:Double x:Key="FontSizeCaption">10</sys:Double>
+    <sys:Double x:Key="FontSizeSmall">11</sys:Double>
+    <sys:Double x:Key="FontSizeBody">12</sys:Double>
+    <sys:Double x:Key="FontSizeInput">13</sys:Double>
+    <sys:Double x:Key="FontSizeMedium">14</sys:Double>
+    <sys:Double x:Key="FontSizeLarge">15</sys:Double>
+    <sys:Double x:Key="FontSizeSubtitle">16</sys:Double>
+    <sys:Double x:Key="FontSizeTitle">18</sys:Double>
+    <sys:Double x:Key="FontSizeNumericLarge">22</sys:Double>
+    <sys:Double x:Key="FontSizeHeadline">26</sys:Double>
+    <sys:Double x:Key="FontSizeDisplay">36</sys:Double>
+    <sys:Double x:Key="FontScale">1</sys:Double>
+
+    <Thickness x:Key="SpacingXSmall">4</Thickness>
+    <Thickness x:Key="SpacingSmall">8</Thickness>
+    <Thickness x:Key="SpacingMedium">16</Thickness>
+    <Thickness x:Key="SpacingLarge">24</Thickness>
+
+    <CornerRadius x:Key="RadiusNone">0</CornerRadius>
+    <CornerRadius x:Key="RadiusSmall">4</CornerRadius>
+    <CornerRadius x:Key="RadiusMedium">8</CornerRadius>
+    <CornerRadius x:Key="RadiusLarge">12</CornerRadius>
+    <CornerRadius x:Key="RadiusXLarge">16</CornerRadius>
+    <CornerRadius x:Key="RadiusExtraLarge">28</CornerRadius>
+    <CornerRadius x:Key="RadiusExtraExtraLarge">48</CornerRadius>
+    <CornerRadius x:Key="RadiusFull">9999</CornerRadius>
+
+    <FontFamily x:Key="AppFontFamily">pack://application:,,,/Ui;component/Resources/Tajawal/#Tajawal</FontFamily>
+
+    <!--
+        ═══════════════════════════════════════════════════════════════
+        Brushes (derived from colors)
+        ═══════════════════════════════════════════════════════════════
+    -->
+
+    <!--  ── Standard Material Brushes ──  -->
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}" />
+    <SolidColorBrush x:Key="OnPrimaryBrush" Color="{StaticResource OnPrimary}" />
+    <SolidColorBrush x:Key="PrimaryContainerBrush" Color="{StaticResource PrimaryContainer}" />
+    <SolidColorBrush x:Key="OnPrimaryContainerBrush" Color="{StaticResource OnPrimaryContainer}" />
+
+    <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}" />
+    <SolidColorBrush x:Key="OnSecondaryBrush" Color="{StaticResource OnSecondary}" />
+    <SolidColorBrush x:Key="SecondaryContainerBrush" Color="{StaticResource SecondaryContainer}" />
+    <SolidColorBrush x:Key="OnSecondaryContainerBrush" Color="{StaticResource OnSecondaryContainer}" />
+
+    <SolidColorBrush x:Key="TertiaryBrush" Color="{StaticResource Tertiary}" />
+    <SolidColorBrush x:Key="OnTertiaryBrush" Color="{StaticResource OnTertiary}" />
+    <SolidColorBrush x:Key="TertiaryContainerBrush" Color="{StaticResource TertiaryContainer}" />
+    <SolidColorBrush x:Key="OnTertiaryContainerBrush" Color="{StaticResource OnTertiaryContainer}" />
+
+    <SolidColorBrush x:Key="ErrorBrush" Color="{StaticResource Error}" />
+    <SolidColorBrush x:Key="OnErrorBrush" Color="{StaticResource OnError}" />
+    <SolidColorBrush x:Key="ErrorContainerBrush" Color="{StaticResource ErrorContainer}" />
+    <SolidColorBrush x:Key="OnErrorContainerBrush" Color="{StaticResource OnErrorContainer}" />
+    <SolidColorBrush x:Key="ErrorLightBrush" Color="{StaticResource ErrorLightColor}" />
+
+    <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource Surface}" />
+    <SolidColorBrush x:Key="OnSurfaceBrush" Color="{StaticResource OnSurface}" />
+    <SolidColorBrush x:Key="SurfaceVariantBrush" Color="{StaticResource SurfaceVariant}" />
+    <SolidColorBrush x:Key="OnSurfaceVariantBrush" Color="{StaticResource OnSurfaceVariant}" />
+
+    <SolidColorBrush x:Key="SurfaceContainerLowestBrush" Color="{StaticResource SurfaceContainerLowest}" />
+    <SolidColorBrush x:Key="SurfaceContainerLowBrush" Color="{StaticResource SurfaceContainerLow}" />
+    <SolidColorBrush x:Key="SurfaceContainerBrush" Color="{StaticResource SurfaceContainer}" />
+    <SolidColorBrush x:Key="SurfaceContainerHighBrush" Color="{StaticResource SurfaceContainerHigh}" />
+    <SolidColorBrush x:Key="SurfaceContainerHighestBrush" Color="{StaticResource SurfaceContainerHighest}" />
+
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource Background}" />
+    <SolidColorBrush x:Key="OnBackgroundBrush" Color="{StaticResource OnBackground}" />
+
+    <SolidColorBrush x:Key="OutlineBrush" Color="{StaticResource Outline}" />
+    <SolidColorBrush x:Key="OutlineVariantBrush" Color="{StaticResource OutlineVariant}" />
+
+    <SolidColorBrush x:Key="InverseSurfaceBrush" Color="{StaticResource InverseSurface}" />
+    <SolidColorBrush x:Key="InverseOnSurfaceBrush" Color="{StaticResource InverseOnSurface}" />
+    <SolidColorBrush x:Key="InversePrimaryBrush" Color="{StaticResource InversePrimary}" />
+
+    <SolidColorBrush x:Key="ScrimBrush" Color="{StaticResource Scrim}" />
+    <SolidColorBrush x:Key="ShadowBrush" Color="{StaticResource Shadow}" />
+
+    <!--  ── Brand Primary Brushes ──  -->
+    <SolidColorBrush x:Key="PrimaryDarkBrush" Color="{StaticResource Primary800Color}" />
+    <SolidColorBrush x:Key="PrimaryMainBrush" Color="{StaticResource Primary600Color}" />
+    <SolidColorBrush x:Key="PrimaryLightBrush" Color="{StaticResource Primary400Color}" />
+    <SolidColorBrush x:Key="PrimaryXLightBrush" Color="{StaticResource Primary50Color}" />
+
+    <!--  ── Brand Secondary Brushes ──  -->
+    <SolidColorBrush x:Key="SecondaryMainBrush" Color="{StaticResource Secondary500Color}" />
+    <SolidColorBrush x:Key="SecondaryLightBrush" Color="{StaticResource Secondary100Color}" />
+
+    <!--  ── Text Brushes ──  -->
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource OnSurface}" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource OnSurfaceVariant}" />
+    <SolidColorBrush x:Key="TextHintBrush" Color="{StaticResource Outline}" />
+    <SolidColorBrush x:Key="TextDisabledBrush" Color="{StaticResource OutlineVariant}" />
+
+    <!--  ── Border / Divider ──  -->
+    <SolidColorBrush x:Key="BorderDefaultBrush" Color="{StaticResource OutlineVariant}" />
+    <SolidColorBrush x:Key="BorderFocusBrush" Color="{StaticResource Primary}" />
+    <SolidColorBrush x:Key="DividerBrush" Color="{StaticResource SurfaceContainerHigh}" />
+
+    <!--  ── Surface Variant / Rows ──  -->
+    <SolidColorBrush x:Key="RowAlternateBrush" Color="{StaticResource SurfaceContainerLowest}" />
+    <SolidColorBrush x:Key="RowHoverBrush" Color="{StaticResource SurfaceContainer}" />
+
+    <!--  ── State Overlays ──  -->
+    <SolidColorBrush x:Key="HoverOverlayBrush" Color="#0FA8C7FA" />
+    <SolidColorBrush x:Key="PressedOverlayBrush" Color="#1FA8C7FA" />
+    <SolidColorBrush x:Key="SelectedBrush" Color="{StaticResource Primary200Color}" />
+    <SolidColorBrush x:Key="FocusRingBrush" Color="{StaticResource Primary}" />
+
+    <!--  ── Semantic Brushes ──  -->
+    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}" />
+    <SolidColorBrush x:Key="SuccessLightBrush" Color="{StaticResource SuccessLightColor}" />
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}" />
+    <SolidColorBrush x:Key="WarningLightBrush" Color="{StaticResource WarningLightColor}" />
+    <SolidColorBrush x:Key="InfoBrush" Color="{StaticResource InfoColor}" />
+    <SolidColorBrush x:Key="InfoLightBrush" Color="{StaticResource InfoLightColor}" />
+
+    <!--  ── On-Air ──  -->
+    <SolidColorBrush x:Key="OnAirBrush" Color="{StaticResource OnAirColor}" />
+    <SolidColorBrush x:Key="OnAirGlowBrush" Color="{StaticResource OnAirGlowColor}" />
+
+    <!--  ── Background / App ──  -->
+    <SolidColorBrush x:Key="AppBackgroundBrush" Color="{StaticResource SurfaceContainerLow}" />
+    <SolidColorBrush x:Key="BackgroundColor" Color="{StaticResource SurfaceVariant}" />
+
+    <!--  ── Overlay Scrim ──  -->
+    <SolidColorBrush
+        x:Key="OverlayScrimBrush"
+        Opacity="0.55"
+        Color="Black" />
+
+    <!--  ── Ripple / Hover overlays ──  -->
+    <SolidColorBrush x:Key="RippleBrush" Color="#1FA8C7FA" />
+    <SolidColorBrush x:Key="FocusOverlayBrush" Color="#1FA8C7FA" />
+    <SolidColorBrush x:Key="DraggedOverlayBrush" Color="#14FFFFFF" />
+
+    <!--  ── Gradient Brushes ──  -->
+    <LinearGradientBrush x:Key="HeaderGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0.0" Color="{StaticResource Primary800Color}" />
+        <GradientStop Offset="1.0" Color="{StaticResource Primary500Color}" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="SecondaryGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0.0" Color="{StaticResource Secondary700Color}" />
+        <GradientStop Offset="1.0" Color="{StaticResource Secondary500Color}" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="SuccessGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0.0" Color="{StaticResource SuccessDarkColor}" />
+        <GradientStop Offset="1.0" Color="{StaticResource SuccessColor}" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="InfoGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0.0" Color="#01427B" />
+        <GradientStop Offset="1.0" Color="{StaticResource InfoColor}" />
+    </LinearGradientBrush>
+
+    <!--  ── Shadow Effects ──  -->
+    <DropShadowEffect
+        x:Key="Shadow.Card"
+        BlurRadius="24"
+        Direction="270"
+        Opacity="0.30"
+        ShadowDepth="4"
+        Color="Black" />
+
+    <DropShadowEffect
+        x:Key="Shadow.Dialog"
+        BlurRadius="40"
+        Direction="270"
+        Opacity="0.40"
+        ShadowDepth="6"
+        Color="Black" />
+
+</ResourceDictionary>

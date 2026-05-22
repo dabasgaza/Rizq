@@ -1,0 +1,314 @@
+<!--
+    ╔══════════════════════════════════════════════════════════════════════════╗
+    ║                          DataGrid.xaml                                  ║
+    ║             جداول البيانات — WPF + MaterialDesignInXAML                 ║
+    ║                                                                          ║
+    ║  الأنواع:                                                                ║
+    ║   • DataGrid.Main          — الجدول الرئيسي (يُسخدم في جميع Views)    ║
+    ║   • DataGrid.ColumnHeader  — رأس العمود                                 ║
+    ║   • DataGrid.Row           — صف البيانات                                ║
+    ║   • DataGrid.Cell          — خلية البيانات                              ║
+    ║   • DataGrid.Cell.First    — الخلية الأولى (مع مؤشر التحديد)           ║
+    ║   • DataGrid.Cell.Center   — خلية توسيط (أرقام، حالات، إجراءات)        ║
+    ║   • DataGrid.Cell.Actions  — خلية الأزرار (تعديل/حذف)                 ║
+    ║                                                                          ║
+    ║  التبعيات: AppColors.xaml                                                ║
+    ╚══════════════════════════════════════════════════════════════════════════╝
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
+
+    <!--
+        ═══════════════════════════════════════════════════════════
+        DataGrid.ColumnHeader — رأس العمود (MD3 SurfaceContainer)
+        ═══════════════════════════════════════════════════════════
+    -->
+    <Style
+        x:Key="DataGrid.ColumnHeader"
+        BasedOn="{StaticResource MaterialDesignDataGridColumnHeader}"
+        TargetType="DataGridColumnHeader">
+        <Setter Property="Background" Value="{DynamicResource SurfaceContainerBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Height" Value="52" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="BorderBrush" Value="{DynamicResource OutlineVariantBrush}" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
+    </Style>
+
+    <Style
+        x:Key="DataGrid.ColumnHeader.Right"
+        BasedOn="{StaticResource DataGrid.ColumnHeader}"
+        TargetType="DataGridColumnHeader">
+        <Setter Property="HorizontalContentAlignment" Value="Right" />
+    </Style>
+
+    <Style
+        x:Key="DataGrid.ColumnHeader.Center"
+        BasedOn="{StaticResource DataGrid.ColumnHeader}"
+        TargetType="DataGridColumnHeader">
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+
+
+
+
+    <!--
+        ═══════════════════════════════════════════════════════════
+        DataGrid.Row — صف البيانات (MD3 Data Table)
+        ═══════════════════════════════════════════════════════════
+        
+        طبقات الصف (من الأسفل للأعلى):
+        1. الخلفية الأساسية: Surface — صفوف زوجية (Index 0, 2, 4...)
+        2. الخلفية المتبادلة: SurfaceContainerLow — صفوف فردية (Index 1, 3, 5...)
+        3. Hover:     SurfaceContainerHigh
+        4. Selected:  PrimaryContainer
+    -->
+    <Style
+        x:Key="DataGrid.Row"
+        BasedOn="{StaticResource MaterialDesignDataGridRow}"
+        TargetType="DataGridRow">
+
+        <Setter Property="MinHeight" Value="48" />
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+
+        <Style.Triggers>
+            <!--  صف فردي — MD3 SurfaceContainerLow  -->
+            <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                <Setter Property="Background" Value="{DynamicResource SurfaceContainerLowBrush}" />
+            </Trigger>
+
+            <!--  Hover — MD3 SurfaceContainerHigh  -->
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsMouseOver" Value="True" />
+                    <Condition Property="IsSelected" Value="False" />
+                </MultiTrigger.Conditions>
+                <Setter Property="Background" Value="{DynamicResource SurfaceContainerHighBrush}" />
+            </MultiTrigger>
+
+            <!--  Selected — MD3 PrimaryContainer  -->
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="{DynamicResource PrimaryContainerBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource OnPrimaryContainerBrush}" />
+            </Trigger>
+
+            <!--  صف معطّل  -->
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.38" />
+                <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    <!--
+        ═══════════════════════════════════════════════════════════
+        DataGrid.Cell — خلية البيانات الأساسية
+        ═══════════════════════════════════════════════════════════
+    -->
+    <Style
+        x:Key="DataGrid.Cell"
+        BasedOn="{StaticResource MaterialDesignDataGridCell}"
+        TargetType="DataGridCell">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="16,0" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeInput}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridCell">
+                    <Border
+                        Padding="{TemplateBinding Padding}"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        SnapsToDevicePixels="True">
+                        <ContentPresenter VerticalAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+
+        <Style.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Foreground" Value="{DynamicResource OnPrimaryContainerBrush}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--
+        ═══════════════════════════════════════════════════════════
+        DataGrid.Cell.First — الخلية الأولى
+        تُضاف لها مؤشر اليسار (RTL: يمين) عند التحديد
+        الاستخدام: عمود الاسم / العنوان في كل جدول
+        ═══════════════════════════════════════════════════════════
+    -->
+    <Style
+        x:Key="DataGrid.Cell.First"
+        BasedOn="{StaticResource DataGrid.Cell}"
+        TargetType="DataGridCell">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="FontWeight" Value="Medium" />
+
+        <Style.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="BorderThickness" Value="0,0,3,0" />
+                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryMainBrush}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style
+        x:Key="DataGrid.Cell.Center"
+        BasedOn="{StaticResource DataGrid.Cell}"
+        TargetType="DataGridCell">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridCell">
+                    <Border
+                        Padding="{TemplateBinding Padding}"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style
+        x:Key="DataGrid.Cell.Left"
+        BasedOn="{StaticResource DataGrid.Cell}"
+        TargetType="DataGridCell">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridCell">
+                    <Border
+                        Padding="{TemplateBinding Padding}"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style
+        x:Key="DataGrid.Cell.Right"
+        BasedOn="{StaticResource DataGrid.Cell}"
+        TargetType="DataGridCell">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridCell">
+                    <Border
+                        Padding="{TemplateBinding Padding}"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--
+        ═══════════════════════════════════════════════════════════
+        DataGrid.Cell.Actions — خلية أزرار الإجراءات
+        الاستخدام: عمود "تعديل / حذف" في نهاية الجدول
+        ═══════════════════════════════════════════════════════════
+    -->
+    <Style
+        x:Key="DataGrid.Cell.Actions"
+        BasedOn="{StaticResource DataGrid.Cell.Center}"
+        TargetType="DataGridCell">
+        <Setter Property="Padding" Value="8,0" />
+    </Style>
+
+    <!--
+        ═══════════════════════════════════════════════════════════
+        DataGrid.Cell.Highlighted — خلية ملوّنة (مشروع / نظام ذو خلفية مزدوجة)
+        الاستخدام: تمييز خلية معينة بلون Primary خفيف
+        ═══════════════════════════════════════════════════════════
+    -->
+    <Style
+        x:Key="DataGrid.Cell.Highlighted"
+        BasedOn="{StaticResource DataGrid.Cell}"
+        TargetType="DataGridCell">
+        <Setter Property="Background" Value="{DynamicResource PrimaryXLightBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryMainBrush}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <!--
+        ═══════════════════════════════════════════════════════════
+        DataGrid.Main — الجدول الرئيسي الموحّد
+        الاستخدام: جميع Views (برامج، حلقات، ضيوف، مستخدمين...)
+        ═══════════════════════════════════════════════════════════
+    -->
+    <Style
+        x:Key="DataGrid.Main"
+        BasedOn="{StaticResource MaterialDesignDataGrid}"
+        TargetType="{x:Type DataGrid}">
+
+        <!--  الخصائص الوظيفية  -->
+        <Setter Property="AlternationCount" Value="2" />
+        <Setter Property="RowHeight" Value="48" />
+        <Setter Property="IsReadOnly" Value="True" />
+        <Setter Property="AutoGenerateColumns" Value="False" />
+        <Setter Property="HeadersVisibility" Value="Column" />
+        <Setter Property="SelectionMode" Value="Single" />
+        <Setter Property="SelectionUnit" Value="FullRow" />
+        <Setter Property="CanUserReorderColumns" Value="False" />
+        <Setter Property="CanUserResizeRows" Value="False" />
+
+        <!--  المظهر  -->
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+        <Setter Property="GridLinesVisibility" Value="Horizontal" />
+        <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource OutlineVariantBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+
+        <!--  Material Design Assist  -->
+        <Setter Property="materialDesign:DataGridAssist.CellPadding" Value="16,0" />
+        <Setter Property="materialDesign:ScrollViewerAssist.IgnorePadding" Value="True" />
+
+        <!--  ربط الستايلات المستقلة  -->
+        <Setter Property="ColumnHeaderStyle" Value="{StaticResource DataGrid.ColumnHeader}" />
+        <Setter Property="RowStyle" Value="{StaticResource DataGrid.Row}" />
+        <Setter Property="CellStyle" Value="{StaticResource DataGrid.Cell}" />
+
+    </Style>
+
+    <!--  ── Legacy aliases ──  -->
+    <Style
+        x:Key="Grid.Base"
+        BasedOn="{StaticResource DataGrid.Main}"
+        TargetType="DataGrid" />
+    <Style
+        x:Key="Grid.Header"
+        BasedOn="{StaticResource DataGrid.ColumnHeader}"
+        TargetType="DataGridColumnHeader" />
+    <Style
+        x:Key="Grid.Row"
+        BasedOn="{StaticResource DataGrid.Row}"
+        TargetType="DataGridRow" />
+    <Style
+        x:Key="Grid.Cell"
+        BasedOn="{StaticResource DataGrid.Cell}"
+        TargetType="DataGridCell" />
+
+</ResourceDictionary>

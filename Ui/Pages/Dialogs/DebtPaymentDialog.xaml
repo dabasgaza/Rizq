@@ -1,0 +1,57 @@
+<UserControl
+    x:Class="Ui.Pages.Dialogs.DebtPaymentDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes">
+    <StackPanel Width="450" Margin="24">
+        <TextBlock
+            Margin="0,0,0,24"
+            Style="{DynamicResource Txt.Headline}"
+            Text="تسجيل سداد دين" />
+
+        <!--  Customer Name (Read-only)  -->
+        <TextBox
+            Margin="0,0,0,16"
+            md:HintAssist.Hint="اسم العميل"
+            IsReadOnly="True"
+            Style="{DynamicResource TxtInput.Outlined}"
+            Text="{Binding CustomerName, Mode=OneWay}" />
+
+        <!--  Current Debt (Read-only)  -->
+        <TextBox
+            Margin="0,0,0,16"
+            md:HintAssist.Hint="إجمالي الدين الحالي"
+            IsReadOnly="True"
+            Style="{DynamicResource TxtInput.Outlined}"
+            Text="{Binding CurrentDebt, Mode=OneWay, StringFormat='{}{0:N2}'}" />
+
+        <!--  Payment Amount  -->
+        <TextBox
+            x:Name="AmountBox"
+            Margin="0,0,0,16"
+            md:HintAssist.Hint="مبلغ السداد"
+            Style="{DynamicResource TxtInput.Outlined}"
+            Text="{Binding Amount, UpdateSourceTrigger=PropertyChanged}" />
+
+        <!--  Notes  -->
+        <TextBox
+            Margin="0,0,0,24"
+            md:HintAssist.Hint="ملاحظات (مثل: رقم السند أو طريقة السداد)"
+            AcceptsReturn="True"
+            Style="{DynamicResource TxtInput.Outlined}"
+            Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}"
+            TextWrapping="Wrap" />
+
+        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+            <Button
+                Margin="0,0,12,0"
+                Click="SaveBtn_Click"
+                Content="حفظ السداد"
+                Style="{DynamicResource Btn.Filled}" />
+            <Button
+                Click="CancelBtn_Click"
+                Content="إلغاء"
+                Style="{DynamicResource Btn.Outlined}" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

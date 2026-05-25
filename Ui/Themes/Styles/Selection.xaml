@@ -3,6 +3,26 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes">
 
+    <!--
+        ╔══════════════════════════════════════════════════════════════════════════╗
+        ║                         Selection.xaml                                  ║
+        ║           أنماط التحديد — CheckBox, RadioButton & ToggleSwitch          ║
+        ║                                                                          ║
+        ║  الأنواع:                                                                ║
+        ║   • Chk.Default  — مربع اختيار افتراضي                                  ║
+        ║   • Chk.Error    — مربع اختيار بلون الخطأ                               ║
+        ║   • Chk.Primary  — مربع اختيار بلون أساسي                               ║
+        ║   • Rad.Default  — زر اختيار (Radio) افتراضي                            ║
+        ║   • Rad.Error    — زر اختيار بلون الخطأ                                 ║
+        ║   • Rad.Primary  — زر اختيار بلون أساسي                                 ║
+        ║   • Sw.Default   — مفتاح تبديل (Toggle Switch) افتراضي                  ║
+        ║   • Sw.Error     — مفتاح تبديل بلون الخطأ                               ║
+        ║                                                                          ║
+        ║  التبعيات: AppColors.xaml                                                ║
+        ╚══════════════════════════════════════════════════════════════════════════╝
+    -->
+
+    <!--  Chk.Default — مربع اختيار افتراضي (CheckBox)  -->
     <Style
         x:Key="Chk.Default"
         BasedOn="{StaticResource MaterialDesignCheckBox}"
@@ -13,6 +33,7 @@
         <Setter Property="md:CheckBoxAssist.CheckBoxSize" Value="20" />
     </Style>
 
+    <!--  Chk.Error — مربع اختيار بلون الخطأ (للحقول غير الصالحة)  -->
     <Style
         x:Key="Chk.Error"
         BasedOn="{StaticResource MaterialDesignCheckBox}"
@@ -22,6 +43,7 @@
         <Setter Property="md:CheckBoxAssist.CheckBoxSize" Value="20" />
     </Style>
 
+    <!--  Chk.Primary — مربع اختيار بلون أساسي (Primary)  -->
     <Style
         x:Key="Chk.Primary"
         BasedOn="{StaticResource MaterialDesignCheckBox}"
@@ -31,6 +53,7 @@
         <Setter Property="md:CheckBoxAssist.CheckBoxSize" Value="20" />
     </Style>
 
+    <!--  Rad.Default — زر اختيار (RadioButton) افتراضي  -->
     <Style
         x:Key="Rad.Default"
         BasedOn="{StaticResource MaterialDesignRadioButton}"
@@ -41,6 +64,7 @@
         <Setter Property="md:RadioButtonAssist.RadioButtonSize" Value="20" />
     </Style>
 
+    <!--  Rad.Error — زر اختيار بلون الخطأ  -->
     <Style
         x:Key="Rad.Error"
         BasedOn="{StaticResource MaterialDesignRadioButton}"
@@ -50,6 +74,7 @@
         <Setter Property="md:RadioButtonAssist.RadioButtonSize" Value="20" />
     </Style>
 
+    <!--  Rad.Primary — زر اختيار بلون أساسي  -->
     <Style
         x:Key="Rad.Primary"
         BasedOn="{StaticResource MaterialDesignRadioButton}"
@@ -59,6 +84,7 @@
         <Setter Property="md:RadioButtonAssist.RadioButtonSize" Value="20" />
     </Style>
 
+    <!--  Sw.Default — مفتاح تبديل (Toggle Switch) افتراضي  -->
     <Style
         x:Key="Sw.Default"
         BasedOn="{StaticResource MaterialDesignFlatToggleButton}"
@@ -68,6 +94,7 @@
         <Setter Property="md:ToggleButtonAssist.SwitchTrackOffBackground" Value="{DynamicResource SurfaceVariantBrush}" />
     </Style>
 
+    <!--  Sw.Error — مفتاح تبديل بلون الخطأ  -->
     <Style
         x:Key="Sw.Error"
         BasedOn="{StaticResource MaterialDesignFlatToggleButton}"

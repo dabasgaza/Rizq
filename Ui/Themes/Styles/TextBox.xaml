@@ -3,11 +3,34 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes">
 
+    <!--
+        ╔══════════════════════════════════════════════════════════════════════════╗
+        ║                         TextBox.xaml                                    ║
+        ║           أنماط حقول الإدخال النصية — MD3 Text Input Fields            ║
+        ║                                                                          ║
+        ║  الأنواع:                                                                ║
+        ║   • Input.Text           — حقل نصي أساسي (Outlined)                      ║
+        ║   • Input.Text.Multiline — حقل نصي متعدد الأسطر                         ║
+        ║   • Input.Search         — شريط البحث                                   ║
+        ║   • Input.Password       — حقل كلمة المرور                              ║
+        ║   • Input.ReadOnly       — حقل نصي للقراءة فقط                          ║
+        ║   • TxtInput.Filled      — حقل نصي ممتلئ (MD3 Filled)                   ║
+        ║   • TxtInput.Outlined    — حقل نصي بإطار (MD3 Outlined)                 ║
+        ║   • TxtInput.Error       — حقل نصي بحالة خطأ                            ║
+        ║   • TxtInput.Multiline   — اسم مستعار للحقل متعدد الأسطر                ║
+        ║   • Pwd.Filled           — حقل كلمة مرور ممتلئ                          ║
+        ║   • Pwd.Outlined         — حقل كلمة مرور بإطار                          ║
+        ║                                                                          ║
+        ║  التبعيات: AppColors.xaml                                                ║
+        ╚══════════════════════════════════════════════════════════════════════════╝
+    -->
+
+    <!--  النمط العام — ربط قالب التحقق من الصحة  -->
     <Style TargetType="TextBox">
         <Setter Property="Validation.ErrorTemplate" Value="{StaticResource MaterialDesignValidationErrorTemplate}" />
     </Style>
 
-    <!--  Base TextBox Style  -->
+    <!--  Input.Text — حقل نصي أساسي (ارتفاع 56 مع أيقونة)  -->
     <Style
         x:Key="Input.Text"
         BasedOn="{StaticResource MaterialDesignTextBox}"
@@ -41,7 +64,7 @@
         </Style.Triggers>
     </Style>
 
-    <!--  Multiline Text Input  -->
+    <!--  Input.Text.Multiline — حقل نصي متعدد الأسطر مع التفاف تلقائي  -->
     <Style
         x:Key="Input.Text.Multiline"
         BasedOn="{StaticResource MaterialDesignTextBox}"
@@ -57,7 +80,7 @@
 
     </Style>
 
-    <!--  MD3 Rounded Search Bar Style  -->
+    <!--  Input.Search — شريط البحث الدائري بخلفية مملوءة  -->
     <Style
         x:Key="Input.Search"
         BasedOn="{StaticResource MaterialDesignTextBox}"
@@ -84,7 +107,7 @@
         </Style.Triggers>
     </Style>
 
-    <!--  Base Password Box Style  -->
+    <!--  Input.Password — حقل كلمة المرور الأساسي (مع أيقونة القفل)  -->
     <Style
         x:Key="Input.Password"
         BasedOn="{StaticResource MaterialDesignPasswordBox}"
@@ -113,7 +136,7 @@
         </Style.Triggers>
     </Style>
 
-    <!--  Read-Only Input style  -->
+    <!--  Input.ReadOnly — حقل نصي للقراءة فقط بخلفية متغيّرة  -->
     <Style
         x:Key="Input.ReadOnly"
         BasedOn="{StaticResource MaterialDesignTextBox}"
@@ -131,7 +154,7 @@
         </Style.Triggers>
     </Style>
 
-    <!--  MD3 Filled TextBox  -->
+    <!--  TxtInput.Filled — حقل نصي ممتلئ (MD3 Filled TextBox)  -->
     <Style
         x:Key="TxtInput.Filled"
         BasedOn="{StaticResource MaterialDesignFilledTextBox}"
@@ -166,7 +189,7 @@
         </Style.Triggers>
     </Style>
 
-    <!--  MD3 Outlined TextBox  -->
+    <!--  TxtInput.Outlined — حقل نصي بإطار خارجي (MD3 Outlined TextBox)  -->
     <Style
         x:Key="TxtInput.Outlined"
         BasedOn="{StaticResource MaterialDesignOutlinedTextBox}"
@@ -200,7 +223,7 @@
         </Style.Triggers>
     </Style>
 
-    <!--  Error State TextBox  -->
+    <!--  TxtInput.Error — حقل نصي بحالة خطأ (إطار أحمر)  -->
     <Style
         x:Key="TxtInput.Error"
         BasedOn="{StaticResource TxtInput.Outlined}"
@@ -209,13 +232,13 @@
         <Setter Property="md:HintAssist.Foreground" Value="{DynamicResource ErrorBrush}" />
     </Style>
 
-    <!--  Multiline TextBox  -->
+    <!--  TxtInput.Multiline — اسم مستعار للحقل النصي متعدد الأسطر  -->
     <Style
         x:Key="TxtInput.Multiline"
         BasedOn="{StaticResource Input.Text.Multiline}"
         TargetType="TextBox" />
 
-    <!--  MD3 Filled Password Box  -->
+    <!--  Pwd.Filled — حقل كلمة مرور ممتلئ (MD3 Filled)  -->
     <Style
         x:Key="Pwd.Filled"
         BasedOn="{StaticResource MaterialDesignFilledPasswordBox}"
@@ -251,7 +274,7 @@
         </Style.Triggers>
     </Style>
 
-    <!--  MD3 Outlined Password Box  -->
+    <!--  Pwd.Outlined — حقل كلمة مرور بإطار خارجي (MD3 Outlined)  -->
     <Style
         x:Key="Pwd.Outlined"
         BasedOn="{StaticResource MaterialDesignOutlinedPasswordBox}"

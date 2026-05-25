@@ -8,183 +8,257 @@
     <Grid>
         <ScrollViewer VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="0,0,0,16">
-                <!--  Top Metric Stats Cards Grid  -->
-                <Grid Margin="0,0,0,24">
+                <!--  Page Header & Filter  -->
+                <Grid Margin="0,0,0,20">
                     <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
 
-                    <controls:StatCard
-                        x:Name="ProductsCard"
-                        Grid.Column="0"
-                        Margin="0,0,8,0"
-                        IconBackground="{DynamicResource PrimaryContainerBrush}"
-                        IconForeground="{DynamicResource OnPrimaryContainerBrush}"
-                        IconKind="Package"
-                        Label="المنتجات"
-                        Value="0" />
+                    <!--  Title & Icon  -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal">
+                        <md:PackIcon
+                            Width="28"
+                            Height="28"
+                            VerticalAlignment="Center"
+                            Foreground="{DynamicResource PrimaryMainBrush}"
+                            Kind="ViewDashboard" />
+                        <TextBlock
+                            Margin="10,0,0,0"
+                            VerticalAlignment="Center"
+                            FontSize="24"
+                            FontWeight="Bold"
+                            Style="{DynamicResource Txt.Display}"
+                            Text="لوحة الإحصائيات" />
+                    </StackPanel>
 
-                    <controls:StatCard
-                        x:Name="CustomersCard"
-                        Grid.Column="1"
-                        Margin="8,0"
-                        IconBackground="{DynamicResource SuccessLightBrush}"
-                        IconForeground="{DynamicResource SuccessBrush}"
-                        IconKind="AccountGroup"
-                        Label="العملاء"
-                        Value="0" />
-
-                    <controls:StatCard
-                        x:Name="SalesCard"
+                    <!--  Period Filter ComboBox  -->
+                    <StackPanel
                         Grid.Column="2"
-                        Margin="8,0"
-                        IconBackground="{DynamicResource WarningLightBrush}"
-                        IconForeground="{DynamicResource WarningBrush}"
-                        IconKind="CashRegister"
-                        Label="مبيعات اليوم"
-                        Value="0" />
-
-                    <controls:StatCard
-                        x:Name="LowStockCard"
-                        Grid.Column="3"
-                        Margin="8,0,0,0"
-                        IconBackground="{DynamicResource InfoLightBrush}"
-                        IconForeground="{DynamicResource InfoBrush}"
-                        IconKind="AlertCircle"
-                        Label="نقص المخزون"
-                        Value="0" />
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Margin="0,0,8,0"
+                            VerticalAlignment="Center"
+                            FontSize="14"
+                            Foreground="{DynamicResource TextPrimaryBrush}"
+                            Text="الفترة الزمنية:" />
+                        <ComboBox
+                            x:Name="PeriodFilterComboBox"
+                            Width="160"
+                            SelectedIndex="0"
+                            SelectionChanged="PeriodFilterComboBox_SelectionChanged"
+                            Style="{DynamicResource Cmb.Outlined}">
+                            <ComboBoxItem Content="اليوم" Tag="Today" />
+                            <ComboBoxItem Content="هذا الأسبوع" Tag="ThisWeek" />
+                            <ComboBoxItem Content="هذا الشهر" Tag="ThisMonth" />
+                            <ComboBoxItem Content="هذا العام" Tag="ThisYear" />
+                        </ComboBox>
+                    </StackPanel>
                 </Grid>
 
-                <!--  Two columns layout for Recent Activities  -->
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="3*" />
-                        <ColumnDefinition Width="2*" />
-                    </Grid.ColumnDefinitions>
+                <!--  Loading Indicator  -->
+                <ProgressBar
+                    x:Name="LoadingIndicator"
+                    Height="4"
+                    Margin="0,0,0,16"
+                    IsIndeterminate="True"
+                    Style="{DynamicResource MaterialDesignLinearProgressBar}"
+                    Visibility="Collapsed" />
 
-                    <!--  Latest Sales Card (Column 0)  -->
-                    <md:Card
-                        Grid.Column="0"
-                        Margin="0,0,12,0"
-                        Padding="0"
-                        Style="{DynamicResource Card.Outlined}">
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="*" />
-                            </Grid.RowDefinitions>
+                <!--  Main Content Area  -->
+                <StackPanel x:Name="MainContentArea">
+                    <!--  Top Metric Stats Cards Grid  -->
+                    <Grid Margin="0,0,0,24">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
 
-                            <!--  Table Header  -->
-                            <Border
-                                Grid.Row="0"
-                                Padding="16,12"
-                                BorderBrush="{DynamicResource OutlineVariantBrush}"
-                                BorderThickness="0,0,0,1">
-                                <StackPanel Orientation="Horizontal">
-                                    <md:PackIcon
-                                        Width="20"
-                                        Height="20"
-                                        VerticalAlignment="Center"
-                                        Foreground="{DynamicResource PrimaryMainBrush}"
-                                        Kind="Receipt" />
-                                    <TextBlock
-                                        Margin="8,0,0,0"
-                                        VerticalAlignment="Center"
-                                        FontSize="15"
-                                        FontWeight="Bold"
-                                        Style="{DynamicResource Txt.Headline}"
-                                        Text="أحدث المبيعات" />
-                                </StackPanel>
-                            </Border>
+                        <controls:StatCard
+                            x:Name="SalesCard"
+                            Grid.Column="0"
+                            Margin="0,0,8,0"
+                            IconBackground="{DynamicResource WarningLightBrush}"
+                            IconForeground="{DynamicResource WarningBrush}"
+                            IconKind="CashRegister"
+                            Label="إجمالي المبيعات"
+                            Value="0" />
 
-                            <!--  Table Content  -->
-                            <DataGrid
-                                x:Name="SalesGrid"
-                                Grid.Row="1"
-                                Height="220"
-                                CellStyle="{DynamicResource Grid.Cell}"
-                                ColumnHeaderStyle="{DynamicResource Grid.Header}"
-                                RowStyle="{DynamicResource Grid.Row}"
-                                Style="{DynamicResource Grid.Base}">
-                                <DataGrid.Columns>
-                                    <DataGridTextColumn
-                                        Width="60"
-                                        Binding="{Binding Id}"
-                                        Header="رقم" />
-                                    <DataGridTextColumn
-                                        Width="*"
-                                        Binding="{Binding CustomerName}"
-                                        Header="العميل" />
-                                    <DataGridTextColumn
-                                        Width="100"
-                                        Binding="{Binding Total, StringFormat='{}{0:N2}'}"
-                                        Header="الإجمالي" />
-                                </DataGrid.Columns>
-                            </DataGrid>
-                        </Grid>
-                    </md:Card>
+                        <controls:StatCard
+                            x:Name="ExpensesCard"
+                            Grid.Column="1"
+                            Margin="8,0"
+                            IconBackground="{DynamicResource ErrorLightBrush}"
+                            IconForeground="{DynamicResource ErrorBrush}"
+                            IconKind="CashMinus"
+                            Label="إجمالي المصروفات"
+                            Value="0" />
 
-                    <!--  Expenses Card (Column 1)  -->
-                    <md:Card
-                        Grid.Column="1"
-                        Margin="12,0,0,0"
-                        Padding="0"
-                        Style="{DynamicResource Card.Outlined}">
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="*" />
-                            </Grid.RowDefinitions>
+                        <controls:StatCard
+                            x:Name="ProfitCard"
+                            Grid.Column="2"
+                            Margin="8,0"
+                            IconBackground="{DynamicResource SuccessLightBrush}"
+                            IconForeground="{DynamicResource SuccessBrush}"
+                            IconKind="TrendingUp"
+                            Label="صافي الأرباح"
+                            Value="0" />
 
-                            <!--  Table Header  -->
-                            <Border
-                                Grid.Row="0"
-                                Padding="16,12"
-                                BorderBrush="{DynamicResource OutlineVariantBrush}"
-                                BorderThickness="0,0,0,1">
-                                <StackPanel Orientation="Horizontal">
-                                    <md:PackIcon
-                                        Width="20"
-                                        Height="20"
-                                        VerticalAlignment="Center"
-                                        Foreground="{DynamicResource ErrorBrush}"
-                                        Kind="CashMinus" />
-                                    <TextBlock
-                                        Margin="8,0,0,0"
-                                        VerticalAlignment="Center"
-                                        FontSize="15"
-                                        FontWeight="Bold"
-                                        Style="{DynamicResource Txt.Headline}"
-                                        Text="المصروفات الأخيرة" />
-                                </StackPanel>
-                            </Border>
+                        <controls:StatCard
+                            x:Name="LowStockCard"
+                            Grid.Column="3"
+                            Margin="8,0,0,0"
+                            IconBackground="{DynamicResource InfoLightBrush}"
+                            IconForeground="{DynamicResource InfoBrush}"
+                            IconKind="AlertCircle"
+                            Label="نقص المخزون"
+                            Value="0" />
+                    </Grid>
 
-                            <!--  Table Content  -->
-                            <DataGrid
-                                x:Name="ExpensesGrid"
-                                Grid.Row="1"
-                                Height="220"
-                                CellStyle="{DynamicResource Grid.Cell}"
-                                ColumnHeaderStyle="{DynamicResource Grid.Header}"
-                                RowStyle="{DynamicResource Grid.Row}"
-                                Style="{DynamicResource Grid.Base}">
-                                <DataGrid.Columns>
-                                    <DataGridTextColumn
-                                        Width="*"
-                                        Binding="{Binding Category}"
-                                        Header="الفئة" />
-                                    <DataGridTextColumn
-                                        Width="100"
-                                        Binding="{Binding Amount, StringFormat='{}{0:N2}'}"
-                                        Header="المبلغ" />
-                                </DataGrid.Columns>
-                            </DataGrid>
-                        </Grid>
-                    </md:Card>
-                </Grid>
+                    <!--  Two columns layout for Recent Activities  -->
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="3*" />
+                            <ColumnDefinition Width="2*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!--  Latest Sales Card (Column 0)  -->
+                        <md:Card
+                            Grid.Column="0"
+                            Margin="0,0,12,0"
+                            Padding="0"
+                            Style="{DynamicResource Card.Outlined}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <!--  Table Header  -->
+                                <Border
+                                    Grid.Row="0"
+                                    Padding="16,12"
+                                    BorderBrush="{DynamicResource OutlineVariantBrush}"
+                                    BorderThickness="0,0,0,1">
+                                    <StackPanel Orientation="Horizontal">
+                                        <md:PackIcon
+                                            Width="20"
+                                            Height="20"
+                                            VerticalAlignment="Center"
+                                            Foreground="{DynamicResource PrimaryMainBrush}"
+                                            Kind="Receipt" />
+                                        <TextBlock
+                                            Margin="8,0,0,0"
+                                            VerticalAlignment="Center"
+                                            FontSize="15"
+                                            FontWeight="Bold"
+                                            Style="{DynamicResource Txt.Headline}"
+                                            Text="أحدث المبيعات" />
+                                    </StackPanel>
+                                </Border>
+
+                                <!--  Table Content  -->
+                                <DataGrid
+                                    x:Name="SalesGrid"
+                                    Grid.Row="1"
+                                    Height="220"
+                                    CellStyle="{DynamicResource Grid.Cell}"
+                                    ColumnHeaderStyle="{DynamicResource Grid.Header}"
+                                    RowStyle="{DynamicResource Grid.Row}"
+                                    Style="{DynamicResource Grid.Base}">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn
+                                            Width="60"
+                                            Binding="{Binding Id}"
+                                            Header="رقم" />
+                                        <DataGridTextColumn
+                                            Width="*"
+                                            Binding="{Binding CustomerName}"
+                                            Header="العميل" />
+                                        <DataGridTextColumn
+                                            Width="100"
+                                            Binding="{Binding Total, StringFormat='{}{0:N2}'}"
+                                            Header="الإجمالي" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </Grid>
+                        </md:Card>
+
+                        <!--  Expenses Card (Column 1)  -->
+                        <md:Card
+                            Grid.Column="1"
+                            Margin="12,0,0,0"
+                            Padding="0"
+                            Style="{DynamicResource Card.Outlined}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <!--  Table Header  -->
+                                <Border
+                                    Grid.Row="0"
+                                    Padding="16,12"
+                                    BorderBrush="{DynamicResource OutlineVariantBrush}"
+                                    BorderThickness="0,0,0,1">
+                                    <StackPanel Orientation="Horizontal">
+                                        <md:PackIcon
+                                            Width="20"
+                                            Height="20"
+                                            VerticalAlignment="Center"
+                                            Foreground="{DynamicResource ErrorBrush}"
+                                            Kind="CashMinus" />
+                                        <TextBlock
+                                            Margin="8,0,0,0"
+                                            VerticalAlignment="Center"
+                                            FontSize="15"
+                                            FontWeight="Bold"
+                                            Style="{DynamicResource Txt.Headline}"
+                                            Text="المصروفات الأخيرة" />
+                                    </StackPanel>
+                                </Border>
+
+                                <!--  Table Content  -->
+                                <DataGrid
+                                    x:Name="ExpensesGrid"
+                                    Grid.Row="1"
+                                    Height="220"
+                                    CellStyle="{DynamicResource Grid.Cell}"
+                                    ColumnHeaderStyle="{DynamicResource Grid.Header}"
+                                    RowStyle="{DynamicResource Grid.Row}"
+                                    Style="{DynamicResource Grid.Base}">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn
+                                            Width="*"
+                                            Binding="{Binding Category}"
+                                            Header="الفئة" />
+                                        <DataGridTextColumn
+                                            Width="100"
+                                            Binding="{Binding Amount, StringFormat='{}{0:N2}'}"
+                                            Header="المبلغ" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </Grid>
+                        </md:Card>
+                    </Grid>
+                </StackPanel>
+
+                <TextBlock
+                    x:Name="ErrorMessageTextBlock"
+                    Margin="0,40,0,0"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    FontSize="16"
+                    FontWeight="SemiBold"
+                    Foreground="{DynamicResource ErrorBrush}"
+                    TextAlignment="Center"
+                    TextWrapping="Wrap"
+                    Visibility="Collapsed" />
             </StackPanel>
         </ScrollViewer>
     </Grid>

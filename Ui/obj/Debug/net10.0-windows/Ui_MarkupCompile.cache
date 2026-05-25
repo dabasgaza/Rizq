@@ -10,11 +10,11 @@ none
 false
 TRACE;DEBUG;NET;NET10_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NET9_0_OR_GREATER;NET10_0_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
 D:\MyWork\Rizq\Ui\App.xaml
-421950051459
+52556465915
 232068724438
-242132567891
-262-874829065
-Controls\StatCard.xaml;MainWindow.xaml;Pages\CustomersPage.xaml;Pages\DashboardPage.xaml;Pages\Dialogs\ConfirmDialog.xaml;Pages\Dialogs\CustomerDialog.xaml;Pages\Dialogs\DebtPaymentDialog.xaml;Pages\Dialogs\ExpenseDialog.xaml;Pages\Dialogs\ProductDialog.xaml;Pages\Dialogs\PurchaseOrderDialog.xaml;Pages\Dialogs\SaleDialog.xaml;Pages\Dialogs\SupplierDialog.xaml;Pages\ExpensesPage.xaml;Pages\ProductsPage.xaml;Pages\PurchaseOrdersPage.xaml;Pages\SalesPage.xaml;Pages\SettingsPage.xaml;Pages\SuppliersPage.xaml;Themes\Colors.Dark.xaml;Themes\Colors.Light.xaml;Themes\Styles\Buttons.xaml;Themes\Styles\Cards.xaml;Themes\Styles\ColorZone.xaml;Themes\Styles\ComboBox.xaml;Themes\Styles\ContextMenu.xaml;Themes\Styles\DataGrid.xaml;Themes\Styles\DateTimePicker.xaml;Themes\Styles\Expander.xaml;Themes\Styles\Icons.xaml;Themes\Styles\ListBox.xaml;Themes\Styles\NavRail.xaml;Themes\Styles\NumericUpDown.xaml;Themes\Styles\PopupBox.xaml;Themes\Styles\Progress.xaml;Themes\Styles\ScrollBar.xaml;Themes\Styles\Selection.xaml;Themes\Styles\TabControl.xaml;Themes\Styles\TextBlock.xaml;Themes\Styles\TextBox.xaml;Themes\Styles\ToolTip.xaml;Themes\Styles\TreeView.xaml;Themes\Styles\WindowStyle.xaml;
+352110283521
+2691465560804
+Controls\StatCard.xaml;MainWindow.xaml;Pages\CategoriesPage.xaml;Pages\CustomersPage.xaml;Pages\DashboardPage.xaml;Pages\Dialogs\AccountStatementDialog.xaml;Pages\Dialogs\CategoryDialog.xaml;Pages\Dialogs\ConfirmDialog.xaml;Pages\Dialogs\CustomerDialog.xaml;Pages\Dialogs\DebtPaymentDialog.xaml;Pages\Dialogs\ExpenseDialog.xaml;Pages\Dialogs\PaymentMethodDialog.xaml;Pages\Dialogs\ProductDialog.xaml;Pages\Dialogs\PurchaseOrderDialog.xaml;Pages\Dialogs\SaleDialog.xaml;Pages\Dialogs\SupplierDialog.xaml;Pages\Dialogs\SupplierPaymentDialog.xaml;Pages\Dialogs\UnitOfMeasureDialog.xaml;Pages\ExpensesPage.xaml;Pages\LoginWindow.xaml;Pages\LogsPage.xaml;Pages\PaymentMethodsPage.xaml;Pages\ProductsPage.xaml;Pages\PurchaseOrdersPage.xaml;Pages\SalesPage.xaml;Pages\SettingsPage.xaml;Pages\SuppliersPage.xaml;Pages\UnitsPage.xaml;Themes\Colors.Dark.xaml;Themes\Colors.Light.xaml;Themes\Styles\Buttons.xaml;Themes\Styles\Cards.xaml;Themes\Styles\ColorZone.xaml;Themes\Styles\ComboBox.xaml;Themes\Styles\ContextMenu.xaml;Themes\Styles\DataGrid.xaml;Themes\Styles\DateTimePicker.xaml;Themes\Styles\Expander.xaml;Themes\Styles\Icons.xaml;Themes\Styles\ListBox.xaml;Themes\Styles\NavRail.xaml;Themes\Styles\NumericUpDown.xaml;Themes\Styles\PopupBox.xaml;Themes\Styles\Progress.xaml;Themes\Styles\ScrollBar.xaml;Themes\Styles\Selection.xaml;Themes\Styles\TabControl.xaml;Themes\Styles\TextBlock.xaml;Themes\Styles\TextBox.xaml;Themes\Styles\ToolTip.xaml;Themes\Styles\TreeView.xaml;Themes\Styles\WindowStyle.xaml;
 
 False
 

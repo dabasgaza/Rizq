@@ -3,7 +3,23 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes">
 
-    <!--  MD3 ComboBox Item Style  -->
+    <!--
+        ╔══════════════════════════════════════════════════════════════════════════╗
+        ║                         ComboBox.xaml                                   ║
+        ║           أنماط القوائم المنسدلة — Material Design 3                    ║
+        ║                                                                          ║
+        ║  الأنواع:                                                                ║
+        ║   • Input.ComboBoxItem  — عنصر القائمة المنسدلة                         ║
+        ║   • Input.ComboBox      — القائمة المنسدلة الافتراضية                   ║
+        ║   • Cmb.Filled          — قائمة منسدلة ممتلئة (MD3 Filled)              ║
+        ║   • Cmb.Inline          — قائمة منسدلة مضمّنة (لـ DataGrid)             ║
+        ║   • Cmb.Outlined        — قائمة منسدلة بإطار (MD3 Outlined)             ║
+        ║                                                                          ║
+        ║  التبعيات: AppColors.xaml                                                ║
+        ╚══════════════════════════════════════════════════════════════════════════╝
+    -->
+
+    <!--  Input.ComboBoxItem — نمط عنصر القائمة المنسدلة (MD3)  -->
     <Style
         x:Key="Input.ComboBoxItem"
         BasedOn="{StaticResource {x:Type ComboBoxItem}}"
@@ -25,7 +41,7 @@
         </Style.Triggers>
     </Style>
 
-    <!--  Default ComboBox Style (Legacy/Helper)  -->
+    <!--  Input.ComboBox — القائمة المنسدلة الافتراضية مع إطار (للتوافق مع الكود القديم)  -->
     <Style
         x:Key="Input.ComboBox"
         BasedOn="{StaticResource MaterialDesignComboBox}"
@@ -54,7 +70,7 @@
         </Style.Triggers>
     </Style>
 
-    <!--  MD3 Filled ComboBox Style  -->
+    <!--  Cmb.Filled — قائمة منسدلة ممتلئة (MD3 Filled ComboBox) بارتفاع 56  -->
     <Style
         x:Key="Cmb.Filled"
         BasedOn="{StaticResource MaterialDesignFilledComboBox}"
@@ -83,7 +99,7 @@
         </Style.Triggers>
     </Style>
 
-    <!--  Inline ComboBox للاستخدام داخل DataGrid — بدون حواف مرتفعة  -->
+    <!--  Cmb.Inline — قائمة منسدلة مضمّنة للاستخدام داخل DataGrid بدون حواف  -->
     <Style
         x:Key="Cmb.Inline"
         BasedOn="{StaticResource MaterialDesignComboBox}"
@@ -103,7 +119,7 @@
         </Style.Triggers>
     </Style>
 
-    <!--  MD3 Outlined ComboBox Style  -->
+    <!--  Cmb.Outlined — قائمة منسدلة بإطار خارجي (MD3 Outlined ComboBox)  -->
     <Style
         x:Key="Cmb.Outlined"
         BasedOn="{StaticResource MaterialDesignOutlinedComboBox}"

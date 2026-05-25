@@ -1,57 +1,112 @@
-<UserControl
+<Window
     x:Class="Ui.Pages.Dialogs.DebtPaymentDialog"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes">
-    <StackPanel Width="450" Margin="24">
-        <TextBlock
-            Margin="0,0,0,24"
-            Style="{DynamicResource Txt.Headline}"
-            Text="تسجيل سداد دين" />
+    xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+    Title="تسجيل سداد دين"
+    Style="{StaticResource dialog.Window}"
+    WindowStartupLocation="CenterScreen">
 
-        <!--  Customer Name (Read-only)  -->
-        <TextBox
-            Margin="0,0,0,16"
-            md:HintAssist.Hint="اسم العميل"
-            IsReadOnly="True"
-            Style="{DynamicResource TxtInput.Outlined}"
-            Text="{Binding CustomerName, Mode=OneWay}" />
+    <Border
+        Margin="16"
+        Background="{DynamicResource SurfaceBrush}"
+        BorderBrush="{DynamicResource OutlineVariantBrush}"
+        BorderThickness="1"
+        CornerRadius="16"
+        Effect="{DynamicResource Shadow.Dialog}">
+        <Grid Width="450" Margin="24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
 
-        <!--  Current Debt (Read-only)  -->
-        <TextBox
-            Margin="0,0,0,16"
-            md:HintAssist.Hint="إجمالي الدين الحالي"
-            IsReadOnly="True"
-            Style="{DynamicResource TxtInput.Outlined}"
-            Text="{Binding CurrentDebt, Mode=OneWay, StringFormat='{}{0:N2}'}" />
+            <!--  Header  -->
+            <Grid
+                Grid.Row="0"
+                Margin="0,0,0,20"
+                Background="Transparent"
+                MouseDown="Header_MouseDown">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <md:PackIcon
+                        Width="24"
+                        Height="24"
+                        VerticalAlignment="Center"
+                        Foreground="{DynamicResource PrimaryBrush}"
+                        Kind="CashCheck" />
+                    <TextBlock
+                        Margin="8,0,0,0"
+                        VerticalAlignment="Center"
+                        Style="{DynamicResource Type.TitleMedium}"
+                        Text="تسجيل سداد دين" />
+                </StackPanel>
+                <Button
+                    Grid.Column="1"
+                    Click="CancelBtn_Click"
+                    Style="{DynamicResource Btn.Icon}"
+                    ToolTip="إغلاق">
+                    <md:PackIcon
+                        Width="18"
+                        Height="18"
+                        Kind="Close" />
+                </Button>
+            </Grid>
 
-        <!--  Payment Amount  -->
-        <TextBox
-            x:Name="AmountBox"
-            Margin="0,0,0,16"
-            md:HintAssist.Hint="مبلغ السداد"
-            Style="{DynamicResource TxtInput.Outlined}"
-            Text="{Binding Amount, UpdateSourceTrigger=PropertyChanged}" />
+            <!--  Content  -->
+            <StackPanel Grid.Row="1" Margin="0,0,0,24">
+                <!--  Customer Name (Read-only)  -->
+                <TextBox
+                    Margin="0,0,0,16"
+                    md:HintAssist.Hint="اسم العميل"
+                    IsReadOnly="True"
+                    Style="{DynamicResource TxtInput.Outlined}"
+                    Text="{Binding CustomerName, Mode=OneWay}" />
 
-        <!--  Notes  -->
-        <TextBox
-            Margin="0,0,0,24"
-            md:HintAssist.Hint="ملاحظات (مثل: رقم السند أو طريقة السداد)"
-            AcceptsReturn="True"
-            Style="{DynamicResource TxtInput.Outlined}"
-            Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}"
-            TextWrapping="Wrap" />
+                <!--  Current Debt (Read-only)  -->
+                <TextBox
+                    Margin="0,0,0,16"
+                    md:HintAssist.Hint="إجمالي الدين الحالي"
+                    IsReadOnly="True"
+                    Style="{DynamicResource TxtInput.Outlined}"
+                    Text="{Binding CurrentDebt, Mode=OneWay, StringFormat='{}{0:N2}'}" />
 
-        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
-            <Button
-                Margin="0,0,12,0"
-                Click="SaveBtn_Click"
-                Content="حفظ السداد"
-                Style="{DynamicResource Btn.Filled}" />
-            <Button
-                Click="CancelBtn_Click"
-                Content="إلغاء"
-                Style="{DynamicResource Btn.Outlined}" />
-        </StackPanel>
-    </StackPanel>
-</UserControl>
+                <!--  Payment Amount  -->
+                <TextBox
+                    x:Name="AmountBox"
+                    Margin="0,0,0,16"
+                    md:HintAssist.Hint="مبلغ السداد"
+                    Style="{DynamicResource TxtInput.Outlined}"
+                    Text="{Binding Amount, UpdateSourceTrigger=PropertyChanged}" />
+
+                <!--  Notes  -->
+                <TextBox
+                    Margin="0,0,0,0"
+                    md:HintAssist.Hint="ملاحظات (مثل: رقم السند أو طريقة السداد)"
+                    AcceptsReturn="True"
+                    Style="{DynamicResource TxtInput.Outlined}"
+                    Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}"
+                    TextWrapping="Wrap" />
+            </StackPanel>
+
+            <!--  Actions  -->
+            <StackPanel
+                Grid.Row="2"
+                HorizontalAlignment="Left"
+                Orientation="Horizontal">
+                <Button
+                    Margin="0,0,12,0"
+                    Click="SaveBtn_Click"
+                    Content="حفظ السداد"
+                    Style="{DynamicResource Btn.Filled}" />
+                <Button
+                    Click="CancelBtn_Click"
+                    Content="إلغاء"
+                    Style="{DynamicResource Btn.Outlined}" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

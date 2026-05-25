@@ -3,6 +3,20 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes">
 
+    <!--
+        ╔══════════════════════════════════════════════════════════════════════════╗
+        ║                         TreeView.xaml                                   ║
+        ║           أنماط العرض الشجري — TreeView Controls                        ║
+        ║                                                                          ║
+        ║  الأنواع:                                                                ║
+        ║   • Tree.Default  — العرض الشجري الافتراضي مع إطار وظل                  ║
+        ║   • Tree.Item     — عنصر الشجرة (TreeViewItem)                          ║
+        ║                                                                          ║
+        ║  التبعيات: AppColors.xaml                                                ║
+        ╚══════════════════════════════════════════════════════════════════════════╝
+    -->
+
+    <!--  Tree.Default — العرض الشجري الافتراضي مع إطار وظل خفيف  -->
     <Style
         x:Key="Tree.Default"
         BasedOn="{StaticResource MaterialDesignTreeView}"
@@ -18,6 +32,7 @@
         <Setter Property="md:ElevationAssist.Elevation" Value="Dp1" />
     </Style>
 
+    <!--  Tree.Item — عنصر الشجرة (TreeViewItem) مع زوايا دائرية  -->
     <Style
         x:Key="Tree.Item"
         BasedOn="{StaticResource MaterialDesignTreeViewItem}"

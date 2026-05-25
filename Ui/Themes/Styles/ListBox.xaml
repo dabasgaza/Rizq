@@ -3,6 +3,26 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes">
 
+    <!--
+        ╔══════════════════════════════════════════════════════════════════════════╗
+        ║                         ListBox.xaml                                    ║
+        ║           أنماط القوائم والعناصر — ListBox, ListView & Chips           ║
+        ║                                                                          ║
+        ║  الأنواع:                                                                ║
+        ║   • ListBoxItem.Default  — عنصر القائمة الافتراضي                       ║
+        ║   • ListBoxItem.Nav     — عنصر قائمة التنقل الجانبي                     ║
+        ║   • List.Default        — القائمة الافتراضية                            ║
+        ║   • List.Navigation     — قائمة التنقل الجانبي                          ║
+        ║   • List.Selectable     — قائمة قابلة للتحديد مع إطار                   ║
+        ║   • List.MultiSelect    — قائمة متعددة التحديد                          ║
+        ║   • StatusChip.*        — شارات الحالة (مجدول، منفّذ، منشور...)        ║
+        ║   • Chip.*              — أسماء مستعارة للشارات                         ║
+        ║                                                                          ║
+        ║  التبعيات: AppColors.xaml                                                ║
+        ╚══════════════════════════════════════════════════════════════════════════╝
+    -->
+
+    <!--  ListBoxItem.Default — عنصر القائمة الافتراضي مع تمييز عند التمرير والتحديد  -->
     <Style
         x:Key="ListBoxItem.Default"
         BasedOn="{StaticResource MaterialDesignListBoxItem}"
@@ -29,6 +49,7 @@
         </Style.Triggers>
     </Style>
 
+    <!--  ListBoxItem.Nav — عنصر قائمة التنقل الجانبي مع محاذاة لليسار  -->
     <Style
         x:Key="ListBoxItem.Nav"
         BasedOn="{StaticResource MaterialDesignListBoxItem}"
@@ -56,6 +77,7 @@
         </Style.Triggers>
     </Style>
 
+    <!--  List.Default — القائمة الافتراضية مع خلفية شفافة  -->
     <Style
         x:Key="List.Default"
         BasedOn="{StaticResource MaterialDesignListBox}"
@@ -70,6 +92,7 @@
         <Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling" />
     </Style>
 
+    <!--  List.Navigation — قائمة التنقل الجانبي باستخدام عناصر Nav  -->
     <Style
         x:Key="List.Navigation"
         BasedOn="{StaticResource List.Default}"
@@ -78,6 +101,7 @@
         <Setter Property="ItemContainerStyle" Value="{StaticResource ListBoxItem.Nav}" />
     </Style>
 
+    <!--  List.Selectable — قائمة قابلة للتحديد مع إطار وظل  -->
     <Style
         x:Key="List.Selectable"
         BasedOn="{StaticResource List.Default}"
@@ -89,6 +113,7 @@
         <Setter Property="md:ElevationAssist.Elevation" Value="Dp1" />
     </Style>
 
+    <!--  List.MultiSelect — قائمة متعددة التحديد  -->
     <Style
         x:Key="List.MultiSelect"
         BasedOn="{StaticResource List.Selectable}"
@@ -96,6 +121,7 @@
         <Setter Property="SelectionMode" Value="Multiple" />
     </Style>
 
+    <!--  StatusChip.Base — النمط الأساسي لشارات الحالة الدائرية  -->
     <Style x:Key="StatusChip.Base" TargetType="Border">
         <Setter Property="CornerRadius" Value="{StaticResource RadiusFull}" />
         <Setter Property="Padding" Value="12,4" />
@@ -106,6 +132,7 @@
         <Setter Property="SnapsToDevicePixels" Value="True" />
     </Style>
 
+    <!--  StatusChip.Radio — شارة حالة على شكل زر اختيار (RadioButton)  -->
     <Style x:Key="StatusChip.Radio" TargetType="RadioButton">
         <Setter Property="Height" Value="32" />
         <Setter Property="MinWidth" Value="160" />
@@ -139,30 +166,35 @@
         </Setter>
     </Style>
 
+    <!--  StatusChip.Planned — شارة حالة "مجدول" باللون البرتقالي  -->
     <Style
         x:Key="StatusChip.Planned"
         BasedOn="{StaticResource StatusChip.Base}"
         TargetType="Border">
         <Setter Property="Background" Value="{DynamicResource WarningBrush}" />
     </Style>
+    <!--  StatusChip.Executed — شارة حالة "منفّذ" بتدرج ثانوي  -->
     <Style
         x:Key="StatusChip.Executed"
         BasedOn="{StaticResource StatusChip.Base}"
         TargetType="Border">
         <Setter Property="Background" Value="{DynamicResource SecondaryGradientBrush}" />
     </Style>
+    <!--  StatusChip.Published — شارة حالة "منشور" بتدرج أخضر  -->
     <Style
         x:Key="StatusChip.Published"
         BasedOn="{StaticResource StatusChip.Base}"
         TargetType="Border">
         <Setter Property="Background" Value="{DynamicResource SuccessGradientBrush}" />
     </Style>
+    <!--  StatusChip.WebPublished — شارة حالة "منشور على الويب" بتدرج أزرق  -->
     <Style
         x:Key="StatusChip.WebPublished"
         BasedOn="{StaticResource StatusChip.Base}"
         TargetType="Border">
         <Setter Property="Background" Value="{DynamicResource InfoGradientBrush}" />
     </Style>
+    <!--  StatusChip.Cancelled — شارة حالة "ملغي" باللون الأحمر  -->
     <Style
         x:Key="StatusChip.Cancelled"
         BasedOn="{StaticResource StatusChip.Base}"
@@ -170,6 +202,7 @@
         <Setter Property="Background" Value="{DynamicResource ErrorBrush}" />
     </Style>
 
+    <!--  ── أسماء مستعارة للتوافق مع الكود القديم ──  -->
     <Style
         x:Key="Lv.Default"
         BasedOn="{StaticResource List.Default}"
@@ -187,22 +220,27 @@
         BasedOn="{StaticResource ListBoxItem.Default}"
         TargetType="ListBoxItem" />
 
+    <!--  ── شارات مختصرة (Aliases) ──  -->
     <Style
         x:Key="Chip.Active"
         BasedOn="{StaticResource StatusChip.Published}"
         TargetType="Border" />
+    <!--  Chip.Inactive — شارة "غير نشط" تشير إلى الحالة المخطط لها  -->
     <Style
         x:Key="Chip.Inactive"
         BasedOn="{StaticResource StatusChip.Planned}"
         TargetType="Border" />
+    <!--  Chip.Warning — شارة تحذير  -->
     <Style
         x:Key="Chip.Warning"
         BasedOn="{StaticResource StatusChip.Executed}"
         TargetType="Border" />
+    <!--  Chip.Error — شارة خطأ  -->
     <Style
         x:Key="Chip.Error"
         BasedOn="{StaticResource StatusChip.Cancelled}"
         TargetType="Border" />
+    <!--  Chip.Primary — شارة أساسية  -->
     <Style
         x:Key="Chip.Primary"
         BasedOn="{StaticResource StatusChip.WebPublished}"

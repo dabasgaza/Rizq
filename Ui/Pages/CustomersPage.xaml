@@ -100,7 +100,7 @@
                         Style="{DynamicResource Grid.Base}">
                         <DataGrid.Columns>
                             <!--  Actions  -->
-                            <DataGridTemplateColumn Width="160" Header="إجراءات">
+                            <DataGridTemplateColumn Width="200" Header="إجراءات">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
@@ -117,13 +117,25 @@
                                                 Margin="8,0,0,0"
                                                 Click="PayDebtBtn_Click"
                                                 Style="{DynamicResource Btn.Icon}"
-                                                ToolTip="تسجيل سداد دين"
-                                                Tag="{Binding Id}">
+                                                Tag="{Binding Id}"
+                                                ToolTip="تسجيل سداد دين">
                                                 <md:PackIcon
                                                     Width="18"
                                                     Height="18"
                                                     Foreground="{DynamicResource SuccessBrush}"
                                                     Kind="CashCheck" />
+                                            </Button>
+                                            <Button
+                                                Margin="8,0,0,0"
+                                                Click="StatementBtn_Click"
+                                                Style="{DynamicResource Btn.Icon}"
+                                                Tag="{Binding Id}"
+                                                ToolTip="كشف حساب">
+                                                <md:PackIcon
+                                                    Width="18"
+                                                    Height="18"
+                                                    Foreground="{DynamicResource SecondaryMainBrush}"
+                                                    Kind="FileDocumentOutline" />
                                             </Button>
                                             <Button
                                                 Margin="8,0,0,0"
@@ -167,6 +179,14 @@
                                 Binding="{Binding TotalDebt, StringFormat='{}{0:N2}'}"
                                 CellStyle="{StaticResource DataGrid.Cell.Center}"
                                 Header="الدين"
+                                HeaderStyle="{StaticResource DataGrid.ColumnHeader.Center}" />
+
+                            <!--  Column Credit Limit (Center Cell Style)  -->
+                            <DataGridTextColumn
+                                Width="130"
+                                Binding="{Binding CreditLimit, StringFormat='{}{0:N2}'}"
+                                CellStyle="{StaticResource DataGrid.Cell.Center}"
+                                Header="حد الائتمان"
                                 HeaderStyle="{StaticResource DataGrid.ColumnHeader.Center}" />
                         </DataGrid.Columns>
                     </DataGrid>

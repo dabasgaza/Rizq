@@ -23,6 +23,12 @@
       "env": {
         "MSSQL_CONNECTION_STRING": "Server=localhost;Database=Rizq;Trusted_Connection=True;TrustServerCertificate=True;"
       }
+    },
+    "socraticode": {
+      "type": "local",
+      "enabled": true,
+      "command": "npx",
+      "args": ["-y", "socraticode"]
     }
   }
 }

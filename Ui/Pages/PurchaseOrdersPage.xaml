@@ -99,6 +99,35 @@
                         RowStyle="{DynamicResource Grid.Row}"
                         Style="{DynamicResource Grid.Base}">
                         <DataGrid.Columns>
+                            <!--  Actions Column  -->
+                            <DataGridTemplateColumn Width="130" Header="إجراءات">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                                            <Button
+                                                Click="EditBtn_Click"
+                                                Style="{DynamicResource Btn.Icon.Edit}"
+                                                Tag="{Binding Id}">
+                                                <md:PackIcon
+                                                    Width="18"
+                                                    Height="18"
+                                                    Kind="Pencil" />
+                                            </Button>
+                                            <Button
+                                                Margin="8,0,0,0"
+                                                Click="DeleteBtn_Click"
+                                                Style="{DynamicResource Btn.Icon.Delete}"
+                                                Tag="{Binding Id}">
+                                                <md:PackIcon
+                                                    Width="18"
+                                                    Height="18"
+                                                    Kind="Delete" />
+                                            </Button>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
                             <!--  Column ID (Center Cell Style)  -->
                             <DataGridTextColumn
                                 Width="120"
@@ -119,49 +148,86 @@
                             <DataGridTextColumn
                                 Width="*"
                                 Binding="{Binding SupplierName}"
-                                CellStyle="{StaticResource DataGrid.Cell.First}"
+                                CellStyle="{StaticResource DataGrid.Cell}"
                                 Header="المورد" />
 
                             <!--  Column Total (Center Cell Style)  -->
                             <DataGridTextColumn
-                                Width="140"
+                                Width="120"
                                 Binding="{Binding Total, StringFormat='{}{0:N2}'}"
                                 CellStyle="{StaticResource DataGrid.Cell.Center}"
                                 Header="الإجمالي"
                                 HeaderStyle="{StaticResource DataGrid.ColumnHeader.Center}" />
 
+                            <!--  Column Paid Amount (Center Cell Style)  -->
+                            <DataGridTextColumn
+                                Width="120"
+                                Binding="{Binding PaidAmount, StringFormat='{}{0:N2}'}"
+                                CellStyle="{StaticResource DataGrid.Cell.Center}"
+                                Header="المبلغ المدفوع"
+                                HeaderStyle="{StaticResource DataGrid.ColumnHeader.Center}" />
+
+                            <!--  Column Remaining Amount (Center Cell Style)  -->
+                            <DataGridTextColumn
+                                Width="120"
+                                Binding="{Binding RemainingAmount, StringFormat='{}{0:N2}'}"
+                                CellStyle="{StaticResource DataGrid.Cell.Center}"
+                                Header="المبلغ المتبقي"
+                                HeaderStyle="{StaticResource DataGrid.ColumnHeader.Center}" />
+
                             <!--  Column Payment Status (Custom Template for styled Badges)  -->
-                            <DataGridTemplateColumn Width="150" Header="حالة الدفع" HeaderStyle="{StaticResource DataGrid.ColumnHeader.Center}">
+                            <DataGridTemplateColumn
+                                Width="150"
+                                Header="حالة الدفع"
+                                HeaderStyle="{StaticResource DataGrid.ColumnHeader.Center}">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Border Padding="12,4" CornerRadius="12" HorizontalAlignment="Center" Height="26" VerticalAlignment="Center">
+                                        <Border
+                                            Height="26"
+                                            Padding="12,4"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            CornerRadius="12">
                                             <Border.Style>
                                                 <Style TargetType="Border">
                                                     <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding IsPaid}" Value="True">
+                                                        <DataTrigger Binding="{Binding PaymentStatus}" Value="Paid">
                                                             <Setter Property="Background" Value="#E8F5E9" />
                                                             <Setter Property="BorderBrush" Value="#81C784" />
                                                             <Setter Property="BorderThickness" Value="1" />
                                                         </DataTrigger>
-                                                        <DataTrigger Binding="{Binding IsPaid}" Value="False">
+                                                        <DataTrigger Binding="{Binding PaymentStatus}" Value="Unpaid">
                                                             <Setter Property="Background" Value="#FFEBEE" />
                                                             <Setter Property="BorderBrush" Value="#E57373" />
+                                                            <Setter Property="BorderThickness" Value="1" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding PaymentStatus}" Value="Partial">
+                                                            <Setter Property="Background" Value="#FFF9C4" />
+                                                            <Setter Property="BorderBrush" Value="#FBC02D" />
                                                             <Setter Property="BorderThickness" Value="1" />
                                                         </DataTrigger>
                                                     </Style.Triggers>
                                                 </Style>
                                             </Border.Style>
-                                            <TextBlock FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                            <TextBlock
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                FontSize="12"
+                                                FontWeight="SemiBold">
                                                 <TextBlock.Style>
                                                     <Style TargetType="TextBlock">
                                                         <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding IsPaid}" Value="True">
-                                                                <Setter Property="Text" Value="مدفوعة (نقدي)" />
+                                                            <DataTrigger Binding="{Binding PaymentStatus}" Value="Paid">
+                                                                <Setter Property="Text" Value="مدفوعة بالكامل" />
                                                                 <Setter Property="Foreground" Value="#2E7D32" />
                                                             </DataTrigger>
-                                                            <DataTrigger Binding="{Binding IsPaid}" Value="False">
+                                                            <DataTrigger Binding="{Binding PaymentStatus}" Value="Unpaid">
                                                                 <Setter Property="Text" Value="غير مدفوعة (آجل)" />
                                                                 <Setter Property="Foreground" Value="#C62828" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding PaymentStatus}" Value="Partial">
+                                                                <Setter Property="Text" Value="مدفوعة جزئياً" />
+                                                                <Setter Property="Foreground" Value="#F57F17" />
                                                             </DataTrigger>
                                                         </Style.Triggers>
                                                     </Style>

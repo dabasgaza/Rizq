@@ -3,7 +3,24 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes">
 
-    <!--  MD3 Primary Tab Item (Centered Indicator Pill)  -->
+    <!--
+        ╔══════════════════════════════════════════════════════════════════════════╗
+        ║                         TabControl.xaml                                 ║
+        ║           أنماط التبويبات — MD3 Tab Controls                            ║
+        ║                                                                          ║
+        ║  الأنواع:                                                                ║
+        ║   • TabItem.Modern       — تبويب حديث مع مؤشر حبة (Pill) في الأسفل      ║
+        ║   • TabItem.Underline    — تبويب بخط تحت النص                           ║
+        ║   • TabItem.Pill         — تبويب على شكل حبة (Segmented)               ║
+        ║   • Tab.Modern           — تحكم التبويب الحديث مع بطاقة MD3 Card       ║
+        ║   • Tab.Modern.Underline — تحكم التبويب بخط تحت                         ║
+        ║   • Tab.Pill             — تحكم التبويب المقسم (Segmented Control)      ║
+        ║                                                                          ║
+        ║  التبعيات: AppColors.xaml                                                ║
+        ╚══════════════════════════════════════════════════════════════════════════╝
+    -->
+
+    <!--  TabItem.Modern — تبويب حديث مع مؤشر حبة ملونة في الأسفل  -->
     <Style
         x:Key="TabItem.Modern"
         BasedOn="{StaticResource MaterialDesignTabItem}"
@@ -73,7 +90,7 @@
         </Setter>
     </Style>
 
-    <!--  MD3 Secondary Tab Item (Full Width Thin Underline)  -->
+    <!--  TabItem.Underline — تبويب بخط تحت النص بعرض كامل  -->
     <Style
         x:Key="TabItem.Underline"
         BasedOn="{StaticResource MaterialDesignTabItem}"
@@ -132,7 +149,7 @@
         </Setter>
     </Style>
 
-    <!--  MD3 Segmented / Pill Tab Item (Filter Chips Style)  -->
+    <!--  TabItem.Pill — تبويب على شكل حبة دائرية (Pill/Segmented)  -->
     <Style
         x:Key="TabItem.Pill"
         BasedOn="{StaticResource MaterialDesignTabItem}"
@@ -185,7 +202,7 @@
         </Setter>
     </Style>
 
-    <!--  Modern TabControl using MD3 Card styling  -->
+    <!--  Tab.Modern — تحكم التبويب الحديث مع بطاقة MD3 Card للمحتوى  -->
     <Style
         x:Key="Tab.Modern"
         BasedOn="{StaticResource MaterialDesignTabControl}"
@@ -224,7 +241,7 @@
         </Setter>
     </Style>
 
-    <!--  Underline TabControl  -->
+    <!--  Tab.Modern.Underline — تحكم التبويب بخط تحت (Underline)  -->
     <Style
         x:Key="Tab.Modern.Underline"
         BasedOn="{StaticResource MaterialDesignTabControl}"
@@ -262,7 +279,7 @@
         </Setter>
     </Style>
 
-    <!--  Pill / Segmented TabControl  -->
+    <!--  Tab.Pill — تحكم التبويب المقسم (Segmented Control) بشكل حبوب  -->
     <Style
         x:Key="Tab.Pill"
         BasedOn="{StaticResource MaterialDesignTabControl}"
@@ -298,11 +315,13 @@
         </Setter>
     </Style>
 
-    <!--  Legacy / Alias definitions  -->
+    <!--  ── تعريفات الأسماء المستعارة للتوافق ──  -->
+    <!--  Tab.Default — اسم مستعار للتبويب الحديث  -->
     <Style
         x:Key="Tab.Default"
         BasedOn="{StaticResource Tab.Modern}"
         TargetType="TabControl" />
+    <!--  Tab.Item — اسم مستعار لعنصر التبويب الحديث  -->
     <Style
         x:Key="Tab.Item"
         BasedOn="{StaticResource TabItem.Modern}"

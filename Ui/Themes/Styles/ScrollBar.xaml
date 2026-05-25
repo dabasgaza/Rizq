@@ -3,6 +3,22 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
 
+    <!--
+        ╔══════════════════════════════════════════════════════════════════════════╗
+        ║                         ScrollBar.xaml                                  ║
+        ║           أنماط أشرطة التمرير — ScrollBar & ScrollViewer               ║
+        ║                                                                          ║
+        ║  الأنواع:                                                                ║
+        ║   • Scroll.Thumb              — مقبض التمرير الدائري                    ║
+        ║   • Scroll.ScrollBar.Vertical — الشريط العمودي                          ║
+        ║   • Scroll.ScrollBar.Horizontal — الشريط الأفقي                         ║
+        ║   • Scroll.Viewer             — عارض التمرير المخصّص                    ║
+        ║                                                                          ║
+        ║  التبعيات: AppColors.xaml                                                ║
+        ╚══════════════════════════════════════════════════════════════════════════╝
+    -->
+
+    <!--  Scroll.Thumb — المقبض الدائري لشريط التمرير  -->
     <Style x:Key="Scroll.Thumb" TargetType="Thumb">
         <Setter Property="Template">
             <Setter.Value>
@@ -13,6 +29,7 @@
         </Setter>
     </Style>
 
+    <!--  Scroll.ScrollBar.Vertical — شريط التمرير العمودي (عرض 8 بكسل)  -->
     <Style x:Key="Scroll.ScrollBar.Vertical" TargetType="ScrollBar">
         <Setter Property="Width" Value="8" />
         <Setter Property="MinWidth" Value="8" />
@@ -41,6 +58,7 @@
         </Setter>
     </Style>
 
+    <!--  Scroll.ScrollBar.Horizontal — شريط التمرير الأفقي (ارتفاع 8 بكسل)  -->
     <Style x:Key="Scroll.ScrollBar.Horizontal" TargetType="ScrollBar">
         <Setter Property="Height" Value="8" />
         <Setter Property="MinHeight" Value="8" />
@@ -69,6 +87,7 @@
         </Setter>
     </Style>
 
+    <!--  Scroll.Viewer — عارض التمرير (ScrollViewer) مع أشرطة مخصّصة  -->
     <Style x:Key="Scroll.Viewer" TargetType="ScrollViewer">
         <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
         <Setter Property="HorizontalScrollBarVisibility" Value="Disabled" />

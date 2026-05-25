@@ -3,6 +3,23 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes">
 
+    <!--
+        ╔══════════════════════════════════════════════════════════════════════════╗
+        ║                         Progress.xaml                                   ║
+        ║           أنماط مؤشرات التقدّم وأشرطة التمرير                          ║
+        ║                                                                          ║
+        ║  الأنواع:                                                                ║
+        ║   • Prog.Linear        — شريط التقدّم الخطي الرفيع (4px)                ║
+        ║   • Prog.LinearThick   — شريط التقدّم الخطي السميك (8px)                ║
+        ║   • Prog.Circular      — مؤشر التقدّم الدائري (غير محدّد)               ║
+        ║   • Sld.Default        — شريط التمرير الافتراضي                         ║
+        ║   • Sld.Discrete       — شريط تمرير متقطّع مع علامات                    ║
+        ║                                                                          ║
+        ║  التبعيات: AppColors.xaml                                                ║
+        ╚══════════════════════════════════════════════════════════════════════════╝
+    -->
+
+    <!--  Prog.Linear — شريط التقدّم الخطي الرفيع (ارتفاع 4 بكسل)  -->
     <Style
         x:Key="Prog.Linear"
         BasedOn="{StaticResource MaterialDesignProgressBar}"
@@ -12,6 +29,7 @@
         <Setter Property="Background" Value="{DynamicResource PrimaryXLightBrush}" />
     </Style>
 
+    <!--  Prog.LinearThick — شريط التقدّم الخطي السميك (ارتفاع 8 بكسل)  -->
     <Style
         x:Key="Prog.LinearThick"
         BasedOn="{StaticResource MaterialDesignProgressBar}"
@@ -21,6 +39,7 @@
         <Setter Property="Background" Value="{DynamicResource PrimaryXLightBrush}" />
     </Style>
 
+    <!--  Prog.Circular — مؤشر التقدّم الدائري غير المحدّد (indeterminate)  -->
     <Style
         x:Key="Prog.Circular"
         BasedOn="{StaticResource MaterialDesignProgressBar}"
@@ -29,6 +48,7 @@
         <Setter Property="IsIndeterminate" Value="True" />
     </Style>
 
+    <!--  Sld.Default — شريط التمرير الافتراضي (Slider)  -->
     <Style
         x:Key="Sld.Default"
         BasedOn="{StaticResource MaterialDesignSlider}"
@@ -36,6 +56,7 @@
         <Setter Property="Foreground" Value="{DynamicResource PrimaryMainBrush}" />
     </Style>
 
+    <!--  Sld.Discrete — شريط تمرير متقطّع مع علامات ونقاط تثبيت  -->
     <Style
         x:Key="Sld.Discrete"
         BasedOn="{StaticResource MaterialDesignSlider}"

@@ -3,6 +3,21 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes">
 
+    <!--
+        ╔══════════════════════════════════════════════════════════════════════════╗
+        ║                         ColorZone.xaml                                  ║
+        ║           أنماط مناطق الألوان — Material Design Color Zones             ║
+        ║                                                                          ║
+        ║  الأنواع:                                                                ║
+        ║   • ColorZone.Default  — المنطقة الافتراضية (PrimaryDark)               ║
+        ║   • ColorZone.Toolbar  — منطقة شريط الأدوات                             ║
+        ║   • ColorZone.Info     — منطقة المعلومات (SecondaryDark)                ║
+        ║                                                                          ║
+        ║  التبعيات: AppColors.xaml                                                ║
+        ╚══════════════════════════════════════════════════════════════════════════╝
+    -->
+
+    <!--  ColorZone.Default — منطقة ألوان افتراضية (PrimaryDark)  -->
     <Style
         x:Key="ColorZone.Default"
         BasedOn="{StaticResource MaterialDesignColorZone}"
@@ -12,6 +27,7 @@
         <Setter Property="Padding" Value="16,12" />
     </Style>
 
+    <!--  ColorZone.Toolbar — منطقة شريط الأدوات مع حشوة أضيق  -->
     <Style
         x:Key="ColorZone.Toolbar"
         BasedOn="{StaticResource MaterialDesignColorZone}"
@@ -22,6 +38,7 @@
         <Setter Property="VerticalAlignment" Value="Stretch" />
     </Style>
 
+    <!--  ColorZone.Info — منطقة معلومات بخلفية ثانوية داكنة (SecondaryDark)  -->
     <Style
         x:Key="ColorZone.Info"
         BasedOn="{StaticResource MaterialDesignColorZone}"

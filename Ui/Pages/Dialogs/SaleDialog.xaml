@@ -1,193 +1,302 @@
-<UserControl
+<Window
     x:Class="Ui.Pages.Dialogs.SaleDialog"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
-    x:Name="DialogRoot">
-    <StackPanel Width="700" Margin="24">
-        <TextBlock
-            Margin="0,0,0,24"
-            Style="{DynamicResource Txt.Headline}"
-            Text="فاتورة بيع جديدة" />
+    x:Name="DialogRoot"
+    Title="فاتورة بيع"
+    Style="{StaticResource dialog.Window}"
+    WindowStartupLocation="CenterScreen">
 
-        <!--  Customer + Date + Payment row  -->
-        <Grid Margin="0,0,0,16">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="16" />
-                <ColumnDefinition Width="180" />
-                <ColumnDefinition Width="16" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-
-            <ComboBox
-                Grid.Column="0"
-                md:HintAssist.Hint="اختر العميل"
-                DisplayMemberPath="Name"
-                ItemsSource="{Binding Customers, ElementName=DialogRoot}"
-                SelectedValue="{Binding CustomerId}"
-                SelectedValuePath="Id"
-                Style="{DynamicResource Cmb.Outlined}" />
-
-            <DatePicker
-                Grid.Column="2"
-                md:HintAssist.Hint="التاريخ"
-                SelectedDate="{Binding SaleDate}"
-                Style="{DynamicResource MaterialDesignDatePicker}" />
-
-            <ComboBox
-                Grid.Column="4"
-                md:HintAssist.Hint="طريقة الدفع"
-                SelectedValue="{Binding PaymentMethod}"
-                Style="{DynamicResource Cmb.Outlined}">
-                <ComboBoxItem Content="نقدي" />
-                <ComboBoxItem Content="بطاقة ائتمان" />
-                <ComboBoxItem Content="مدى" />
-                <ComboBoxItem Content="تحويل بنكي" />
-                <ComboBoxItem Content="آجل" />
-            </ComboBox>
-        </Grid>
-
-        <!--  Line Items DataGrid  -->
-        <DataGrid
-            x:Name="ItemsGrid"
-            MinHeight="200"
-            Margin="0,0,0,12"
-            AutoGenerateColumns="False"
-            CanUserAddRows="False"
-            CanUserDeleteRows="False"
-            CellStyle="{DynamicResource Grid.Cell}"
-            ColumnHeaderStyle="{DynamicResource Grid.Header}"
-            HeadersVisibility="Column"
-            RowStyle="{DynamicResource Grid.Row}"
-            Style="{DynamicResource Grid.Base}">
-            <DataGrid.Columns>
-                <DataGridTemplateColumn Width="*" Header="المنتج">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <ComboBox
-                                DisplayMemberPath="Name"
-                                ItemsSource="{Binding Products, ElementName=DialogRoot}"
-                                SelectedValue="{Binding ProductId}"
-                                SelectedValuePath="Id"
-                                SelectionChanged="ProductCombo_SelectionChanged"
-                                Style="{DynamicResource Cmb.Inline}" />
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
-
-                <DataGridTextColumn
-                    Width="100"
-                    Binding="{Binding Quantity, UpdateSourceTrigger=PropertyChanged}"
-                    CellStyle="{StaticResource DataGrid.Cell.Center}"
-                    Header="الكمية"
-                    HeaderStyle="{StaticResource DataGrid.ColumnHeader.Center}" />
-
-                <DataGridTextColumn
-                    Width="120"
-                    Binding="{Binding UnitPrice, StringFormat='{}{0:N2}', UpdateSourceTrigger=PropertyChanged}"
-                    CellStyle="{StaticResource DataGrid.Cell.Center}"
-                    Header="سعر الوحدة"
-                    HeaderStyle="{StaticResource DataGrid.ColumnHeader.Center}" />
-
-                <DataGridTextColumn
-                    Width="120"
-                    Binding="{Binding LineTotal, Mode=OneWay, StringFormat='{}{0:N2}'}"
-                    CellStyle="{StaticResource DataGrid.Cell.Center}"
-                    Header="الإجمالي"
-                    HeaderStyle="{StaticResource DataGrid.ColumnHeader.Center}"
-                    IsReadOnly="True" />
-
-                <DataGridTemplateColumn Width="60" Header="">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <Button
-                                Click="RemoveItemBtn_Click"
-                                Style="{DynamicResource Btn.Icon.Delete}"
-                                Tag="{Binding}">
-                                <md:PackIcon Width="18" Height="18" Kind="Delete" />
-                            </Button>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
-            </DataGrid.Columns>
-        </DataGrid>
-
-        <!--  Add item button  -->
-        <Button
-            Margin="0,0,0,16"
-            HorizontalAlignment="Left"
-            Click="AddItemBtn_Click"
-            Content="+ إضافة صنف"
-            Style="{DynamicResource Btn.Outlined}" />
-
-        <!--  Totals row  -->
-        <Grid Margin="0,0,0,24" HorizontalAlignment="Left">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="120" />
-                <ColumnDefinition Width="16" />
-                <ColumnDefinition Width="120" />
-                <ColumnDefinition Width="16" />
-                <ColumnDefinition Width="120" />
-            </Grid.ColumnDefinitions>
+    <Border
+        Margin="16"
+        Background="{DynamicResource SurfaceBrush}"
+        BorderBrush="{DynamicResource OutlineVariantBrush}"
+        BorderThickness="1"
+        CornerRadius="16"
+        Effect="{DynamicResource Shadow.Dialog}">
+        <Grid Width="700" Margin="24">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <TextBlock
+            <!--  Header  -->
+            <Grid
                 Grid.Row="0"
-                Grid.Column="0"
-                FontWeight="SemiBold"
-                Text="المجموع الفرعي" />
-            <TextBlock
-                x:Name="SubTotalText"
-                Grid.Row="0"
-                Grid.Column="2"
-                FontWeight="SemiBold"
-                Text="0.00" />
+                Margin="0,0,0,20"
+                Background="Transparent"
+                MouseDown="Header_MouseDown">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <md:PackIcon
+                        Width="24"
+                        Height="24"
+                        VerticalAlignment="Center"
+                        Foreground="{DynamicResource PrimaryBrush}"
+                        Kind="Receipt" />
+                    <TextBlock
+                        Margin="8,0,0,0"
+                        VerticalAlignment="Center"
+                        Style="{DynamicResource Type.TitleMedium}"
+                        Text="فاتورة بيع جديدة" />
+                </StackPanel>
+                <Button
+                    Grid.Column="1"
+                    Click="CancelBtn_Click"
+                    Style="{DynamicResource Btn.Icon}"
+                    ToolTip="إغلاق">
+                    <md:PackIcon
+                        Width="18"
+                        Height="18"
+                        Kind="Close" />
+                </Button>
+            </Grid>
 
-            <TextBlock
-                Grid.Row="1"
-                Grid.Column="0"
-                Margin="0,8,0,0"
-                Text="الخصم" />
-            <TextBox
-                Grid.Row="1"
-                Grid.Column="2"
-                Margin="0,8,0,0"
-                Style="{DynamicResource TxtInput.Outlined}"
-                Text="{Binding Discount, UpdateSourceTrigger=PropertyChanged}"
-                TextChanged="Discount_TextChanged" />
+            <!--  Content  -->
+            <StackPanel Grid.Row="1" Margin="0,0,0,24">
+                <!--  Customer + Date + Payment row  -->
+                <Grid Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="180" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
 
-            <TextBlock
+                    <ComboBox
+                        Grid.Column="0"
+                        md:HintAssist.Hint="اختر العميل"
+                        DisplayMemberPath="Name"
+                        ItemsSource="{Binding Customers, ElementName=DialogRoot}"
+                        SelectedValue="{Binding CustomerId}"
+                        SelectedValuePath="Id"
+                        Style="{DynamicResource Cmb.Outlined}" />
+
+                    <DatePicker
+                        Grid.Column="2"
+                        md:HintAssist.Hint="التاريخ"
+                        SelectedDate="{Binding SaleDate}"
+                        Style="{DynamicResource MaterialDesignDatePicker}" />
+
+                    <ComboBox
+                        Grid.Column="4"
+                        md:HintAssist.Hint="طريقة الدفع"
+                        DisplayMemberPath="Name"
+                        ItemsSource="{Binding PaymentMethods, ElementName=DialogRoot}"
+                        SelectedValue="{Binding PaymentMethodId}"
+                        SelectedValuePath="Id"
+                        Style="{DynamicResource Cmb.Outlined}" />
+                </Grid>
+
+                <!--  Line Items DataGrid  -->
+                <DataGrid
+                    x:Name="ItemsGrid"
+                    MinHeight="200"
+                    MaxHeight="350"
+                    Margin="0,0,0,12"
+                    AutoGenerateColumns="False"
+                    CanUserAddRows="False"
+                    CanUserDeleteRows="False"
+                    CellStyle="{DynamicResource Grid.Cell}"
+                    ColumnHeaderStyle="{DynamicResource Grid.Header}"
+                    HeadersVisibility="Column"
+                    IsReadOnly="False"
+                    PreviewKeyDown="ItemsGrid_PreviewKeyDown"
+                    RowStyle="{DynamicResource Grid.Row}"
+                    Style="{DynamicResource Grid.Base}"
+                    VerticalScrollBarVisibility="Auto">
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Width="*" Header="المنتج">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <ComboBox
+                                        DisplayMemberPath="Name"
+                                        IsEditable="True"
+                                        IsReadOnly="False"
+                                        ItemsSource="{Binding Products, ElementName=DialogRoot}"
+                                        SelectedValue="{Binding ProductId}"
+                                        SelectedValuePath="Id"
+                                        SelectionChanged="ProductCombo_SelectionChanged"
+                                        Style="{DynamicResource Cmb.Inline}"
+                                        TextSearch.TextPath="Name" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTemplateColumn
+                            Width="140"
+                            CellStyle="{StaticResource DataGrid.Cell.Center}"
+                            Header="الكمية"
+                            HeaderStyle="{StaticResource DataGrid.ColumnHeader.Center}">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Orientation="Horizontal">
+                                        <Button
+                                            Width="28"
+                                            Height="28"
+                                            Margin="2,0"
+                                            Padding="0"
+                                            Click="DecreaseQuantity_Click"
+                                            Style="{DynamicResource Btn.Icon}"
+                                            Tag="{Binding}"
+                                            ToolTip="تقليل الكمية">
+                                            <md:PackIcon
+                                                Width="14"
+                                                Height="14"
+                                                Kind="Minus" />
+                                        </Button>
+                                        <TextBox
+                                            Width="50"
+                                            Height="28"
+                                            VerticalAlignment="Center"
+                                            VerticalContentAlignment="Center"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            FontWeight="SemiBold"
+                                            Text="{Binding Quantity, UpdateSourceTrigger=PropertyChanged}"
+                                            TextAlignment="Center" />
+                                        <Button
+                                            Width="28"
+                                            Height="28"
+                                            Margin="2,0"
+                                            Padding="0"
+                                            Click="IncreaseQuantity_Click"
+                                            Style="{DynamicResource Btn.Icon}"
+                                            Tag="{Binding}"
+                                            ToolTip="زيادة الكمية">
+                                            <md:PackIcon
+                                                Width="14"
+                                                Height="14"
+                                                Kind="Plus" />
+                                        </Button>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTextColumn
+                            Width="120"
+                            Binding="{Binding UnitPrice, StringFormat='{}{0:N2}', UpdateSourceTrigger=PropertyChanged}"
+                            CellStyle="{StaticResource DataGrid.Cell.Center}"
+                            Header="سعر الوحدة"
+                            HeaderStyle="{StaticResource DataGrid.ColumnHeader.Center}" />
+
+                        <DataGridTextColumn
+                            Width="120"
+                            Binding="{Binding LineTotal, Mode=OneWay, StringFormat='{}{0:N2}'}"
+                            CellStyle="{StaticResource DataGrid.Cell.Center}"
+                            Header="الإجمالي"
+                            HeaderStyle="{StaticResource DataGrid.ColumnHeader.Center}"
+                            IsReadOnly="True" />
+
+                        <DataGridTemplateColumn Width="60" Header="">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button
+                                        Click="RemoveItemBtn_Click"
+                                        Style="{DynamicResource Btn.Icon.Delete}"
+                                        Tag="{Binding}">
+                                        <md:PackIcon
+                                            Width="18"
+                                            Height="18"
+                                            Kind="Delete" />
+                                    </Button>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <!--  Add item button  -->
+                <Button
+                    Margin="0,0,0,16"
+                    HorizontalAlignment="Left"
+                    Click="AddItemBtn_Click"
+                    Content="+ إضافة صنف"
+                    Style="{DynamicResource Btn.Outlined}" />
+
+                <!--  Totals row  -->
+                <Grid HorizontalAlignment="Left">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="120" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="120" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="120" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        FontWeight="SemiBold"
+                        Text="المجموع الفرعي" />
+                    <TextBlock
+                        x:Name="SubTotalText"
+                        Grid.Row="0"
+                        Grid.Column="2"
+                        FontWeight="SemiBold"
+                        Text="0.00" />
+
+                    <TextBlock
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Margin="0,8,0,0"
+                        Text="الخصم" />
+                    <TextBox
+                        Grid.Row="1"
+                        Grid.Column="2"
+                        Margin="0,8,0,0"
+                        Style="{DynamicResource TxtInput.Outlined}"
+                        Text="{Binding Discount, UpdateSourceTrigger=PropertyChanged}"
+                        TextChanged="Discount_TextChanged" />
+
+                    <TextBlock
+                        Grid.Row="2"
+                        Grid.Column="0"
+                        Margin="0,8,0,0"
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Text="الإجمالي النهائي" />
+                    <TextBlock
+                        x:Name="TotalText"
+                        Grid.Row="2"
+                        Grid.Column="2"
+                        Margin="0,8,0,0"
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Text="0.00" />
+                </Grid>
+            </StackPanel>
+
+            <!--  Actions  -->
+            <StackPanel
                 Grid.Row="2"
-                Grid.Column="0"
-                Margin="0,8,0,0"
-                FontSize="16"
-                FontWeight="Bold"
-                Text="الإجمالي النهائي" />
-            <TextBlock
-                x:Name="TotalText"
-                Grid.Row="2"
-                Grid.Column="2"
-                Margin="0,8,0,0"
-                FontSize="16"
-                FontWeight="Bold"
-                Text="0.00" />
+                HorizontalAlignment="Left"
+                Orientation="Horizontal">
+                <Button
+                    Margin="0,0,12,0"
+                    Click="SaveBtn_Click"
+                    Content="حفظ الفاتورة"
+                    Style="{DynamicResource Btn.Filled}" />
+                <Button
+                    Click="CancelBtn_Click"
+                    Content="إلغاء"
+                    Style="{DynamicResource Btn.Outlined}" />
+            </StackPanel>
         </Grid>
-
-        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
-            <Button
-                Margin="0,0,12,0"
-                Click="SaveBtn_Click"
-                Content="حفظ الفاتورة"
-                Style="{DynamicResource Btn.Filled}" />
-            <Button
-                Click="CancelBtn_Click"
-                Content="إلغاء"
-                Style="{DynamicResource Btn.Outlined}" />
-        </StackPanel>
-    </StackPanel>
-</UserControl>
+    </Border>
+</Window>

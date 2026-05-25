@@ -3,18 +3,35 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes">
 
+    <!--
+        ╔══════════════════════════════════════════════════════════════════════════╗
+        ║                         Icons.xaml                                      ║
+        ║           أنماط الأيقونات — Material Design PackIcon                    ║
+        ║                                                                          ║
+        ║  الأنواع:                                                                ║
+        ║   • Icon.Default  — الأيقونة الافتراضية (24×24)                        ║
+        ║   • Icon.Small    — أيقونة صغيرة (18×18)                               ║
+        ║   • Icon.Large    — أيقونة كبيرة (40×40)                               ║
+        ║                                                                          ║
+        ║  التبعيات: AppColors.xaml                                                ║
+        ╚══════════════════════════════════════════════════════════════════════════╝
+    -->
+
+    <!--  Icon.Default — الأيقونة الافتراضية بحجم 24×24  -->
     <Style x:Key="Icon.Default" TargetType="md:PackIcon">
         <Setter Property="Width" Value="24" />
         <Setter Property="Height" Value="24" />
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
     </Style>
 
+    <!--  Icon.Small — أيقونة صغيرة بحجم 18×18 للنصوص الثانوية  -->
     <Style x:Key="Icon.Small" TargetType="md:PackIcon">
         <Setter Property="Width" Value="18" />
         <Setter Property="Height" Value="18" />
         <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
     </Style>
 
+    <!--  Icon.Large — أيقونة كبيرة بحجم 40×40 للعناوين البارزة  -->
     <Style x:Key="Icon.Large" TargetType="md:PackIcon">
         <Setter Property="Width" Value="40" />
         <Setter Property="Height" Value="40" />

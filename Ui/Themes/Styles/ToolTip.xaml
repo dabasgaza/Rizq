@@ -3,6 +3,21 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes">
 
+    <!--
+        ╔══════════════════════════════════════════════════════════════════════════╗
+        ║                         ToolTip.xaml                                    ║
+        ║           أنماط التلميحات — Tooltip Styles                              ║
+        ║                                                                          ║
+        ║  الأنواع:                                                                ║
+        ║   • Tip.Default  — التلميح الافتراضي (داكن)                            ║
+        ║   • Tip.Primary  — تلميح بلون أساسي                                     ║
+        ║   • Tip.Error    — تلميح بلون الخطأ                                     ║
+        ║                                                                          ║
+        ║  التبعيات: AppColors.xaml                                                ║
+        ╚══════════════════════════════════════════════════════════════════════════╝
+    -->
+
+    <!--  Tip.Default — التلميح الافتراضي (خلفية داكنة، نص فاتح)  -->
     <Style
         x:Key="Tip.Default"
         BasedOn="{StaticResource MaterialDesignToolTip}"
@@ -17,6 +32,7 @@
         <Setter Property="MaxWidth" Value="300" />
     </Style>
 
+    <!--  Tip.Primary — تلميح بلون أساسي (أزرق) للعناصر المهمة  -->
     <Style
         x:Key="Tip.Primary"
         BasedOn="{StaticResource Tip.Default}"
@@ -25,6 +41,7 @@
         <Setter Property="Foreground" Value="White" />
     </Style>
 
+    <!--  Tip.Error — تلميح بلون الخطأ (أحمر) للتحذيرات  -->
     <Style
         x:Key="Tip.Error"
         BasedOn="{StaticResource Tip.Default}"

@@ -3,6 +3,21 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes">
 
+    <!--
+        ╔══════════════════════════════════════════════════════════════════════════╗
+        ║                         Expander.xaml                                   ║
+        ║           أنماط القوائم القابلة للطي — Expander Controls                ║
+        ║                                                                          ║
+        ║  الأنواع:                                                                ║
+        ║   • Expand.Toggle   — زر التوسيع/الطي مع سهم متحرك                      ║
+        ║   • Expand.Default  — الحاوية الافتراضية القابلة للطي                   ║
+        ║   • Expand.Card     — حاوية قابلة للطي بتصميم بطاقة                     ║
+        ║                                                                          ║
+        ║  التبعيات: AppColors.xaml                                                ║
+        ╚══════════════════════════════════════════════════════════════════════════╝
+    -->
+
+    <!--  Expand.Toggle — زر التوسيع/الطي مع سهم للأسفل (Chevron)  -->
     <Style
         x:Key="Expand.Toggle"
         BasedOn="{StaticResource MaterialDesignFlatToggleButton}"
@@ -73,6 +88,7 @@
         </Setter>
     </Style>
 
+    <!--  Expand.Default — الحاوية القابلة للطي الافتراضية  -->
     <Style
         x:Key="Expand.Default"
         BasedOn="{StaticResource MaterialDesignExpander}"
@@ -82,6 +98,7 @@
         <Setter Property="Padding" Value="0" />
     </Style>
 
+    <!--  Expand.Card — حاوية قابلة للطي بتصميم بطاقة مع ظل (Dp1)  -->
     <Style
         x:Key="Expand.Card"
         BasedOn="{StaticResource Expand.Default}"

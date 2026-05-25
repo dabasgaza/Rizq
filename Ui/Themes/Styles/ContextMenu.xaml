@@ -3,6 +3,21 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes">
 
+    <!--
+        ╔══════════════════════════════════════════════════════════════════════════╗
+        ║                         ContextMenu.xaml                                ║
+        ║           أنماط القوائم السياقية — Context Menus                        ║
+        ║                                                                          ║
+        ║  الأنواع:                                                                ║
+        ║   • Ctx.Item       — عنصر القائمة السياقية                              ║
+        ║   • Ctx.Separator  — الفاصل بين العناصر                                 ║
+        ║   • Ctx.Popup      — حاوية القائمة السياقية المنبثقة                    ║
+        ║                                                                          ║
+        ║  التبعيات: AppColors.xaml                                                ║
+        ╚══════════════════════════════════════════════════════════════════════════╝
+    -->
+
+    <!--  Ctx.Item — عنصر القائمة السياقية  -->
     <Style
         x:Key="Ctx.Item"
         BasedOn="{StaticResource MaterialDesignMenuItem}"
@@ -14,6 +29,7 @@
         <Setter Property="Cursor" Value="Hand" />
     </Style>
 
+    <!--  Ctx.Separator — خط فاصل في القائمة السياقية  -->
     <Style
         x:Key="Ctx.Separator"
         BasedOn="{StaticResource MaterialDesignSeparator}"
@@ -23,6 +39,7 @@
         <Setter Property="Background" Value="{DynamicResource DividerBrush}" />
     </Style>
 
+    <!--  Ctx.Popup — حاوية القائمة السياقية المنبثقة مع ظل وظل  -->
     <Style
         x:Key="Ctx.Popup"
         BasedOn="{StaticResource MaterialDesignContextMenu}"

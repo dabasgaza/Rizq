@@ -3,6 +3,20 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes">
 
+    <!--
+        ╔══════════════════════════════════════════════════════════════════════════╗
+        ║                      NumericUpDown.xaml                                 ║
+        ║           أنماط إدخال الأرقام — Numeric Input Fields                    ║
+        ║                                                                          ║
+        ║  الأنواع:                                                                ║
+        ║   • Input.NumericUpDown        — حقل إدخال رقمي أساسي                   ║
+        ║   • Input.NumericUpDown.Compact— حقل إدخال رقمي مضغوط                   ║
+        ║                                                                          ║
+        ║  التبعيات: AppColors.xaml                                                ║
+        ╚══════════════════════════════════════════════════════════════════════════╝
+    -->
+
+    <!--  Input.NumericUpDown — حقل إدخال رقمي أساسي بارتفاع 52  -->
     <Style
         x:Key="Input.NumericUpDown"
         BasedOn="{StaticResource MaterialDesignTextBox}"
@@ -28,6 +42,7 @@
         </Style.Triggers>
     </Style>
 
+    <!--  Input.NumericUpDown.Compact — حقل إدخال رقمي مضغوط بارتفاع 40  -->
     <Style
         x:Key="Input.NumericUpDown.Compact"
         BasedOn="{StaticResource MaterialDesignTextBox}"

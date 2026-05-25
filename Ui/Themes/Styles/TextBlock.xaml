@@ -24,7 +24,7 @@
     <Style x:Key="Type.Display" TargetType="TextBlock">
         <Setter Property="FontSize" Value="{DynamicResource FontSizeDisplay}" />
         <Setter Property="FontWeight" Value="Light" />
-        <Setter Property="LineHeight" Value="52" />
+        <!--<Setter Property="LineHeight" Value="52" />-->
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
         <Setter Property="TextWrapping" Value="Wrap" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
@@ -38,7 +38,7 @@
     <Style x:Key="Type.Headline" TargetType="TextBlock">
         <Setter Property="FontSize" Value="{DynamicResource FontSizeHeadline}" />
         <Setter Property="FontWeight" Value="Regular" />
-        <Setter Property="LineHeight" Value="40" />
+        <!--<Setter Property="LineHeight" Value="40" />-->
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
         <Setter Property="TextWrapping" Value="Wrap" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
@@ -60,7 +60,7 @@
     <Style x:Key="Type.TitleLarge" TargetType="TextBlock">
         <Setter Property="FontSize" Value="{DynamicResource FontSizeTitle}" />
         <Setter Property="FontWeight" Value="Medium" />
-        <Setter Property="LineHeight" Value="28" />
+        <!--<Setter Property="LineHeight" Value="28" />-->
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
     </Style>
@@ -81,7 +81,7 @@
     <Style x:Key="Type.TitleMedium" TargetType="TextBlock">
         <Setter Property="FontSize" Value="{DynamicResource FontSizeMedium}" />
         <Setter Property="FontWeight" Value="Medium" />
-        <Setter Property="LineHeight" Value="24" />
+        <!--<Setter Property="LineHeight" Value="24" />-->
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
     </Style>
@@ -94,7 +94,7 @@
     <Style x:Key="Type.TitleSmall" TargetType="TextBlock">
         <Setter Property="FontSize" Value="{DynamicResource FontSizeInput}" />
         <Setter Property="FontWeight" Value="Medium" />
-        <Setter Property="LineHeight" Value="20" />
+        <!--<Setter Property="LineHeight" Value="20" />-->
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
     </Style>
@@ -107,7 +107,7 @@
     <Style x:Key="Type.BodyLarge" TargetType="TextBlock">
         <Setter Property="FontSize" Value="{DynamicResource FontSizeInput}" />
         <Setter Property="FontWeight" Value="Regular" />
-        <Setter Property="LineHeight" Value="24" />
+        <!--<Setter Property="LineHeight" Value="24" />-->
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
         <Setter Property="TextWrapping" Value="Wrap" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
@@ -121,7 +121,7 @@
     <Style x:Key="Type.BodyMedium" TargetType="TextBlock">
         <Setter Property="FontSize" Value="{DynamicResource FontSizeSmall}" />
         <Setter Property="FontWeight" Value="Regular" />
-        <Setter Property="LineHeight" Value="20" />
+        <!--<Setter Property="LineHeight" Value="20" />-->
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
         <Setter Property="TextWrapping" Value="Wrap" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
@@ -131,7 +131,7 @@
     <Style x:Key="Type.BodySmall" TargetType="TextBlock">
         <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}" />
         <Setter Property="FontWeight" Value="Regular" />
-        <Setter Property="LineHeight" Value="18" />
+        <!--<Setter Property="LineHeight" Value="18" />-->
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
         <Setter Property="TextWrapping" Value="Wrap" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
@@ -162,7 +162,7 @@
     <Style x:Key="Type.Label" TargetType="TextBlock">
         <Setter Property="FontSize" Value="{DynamicResource FontSizeSmall}" />
         <Setter Property="FontWeight" Value="Medium" />
-        <Setter Property="LineHeight" Value="20" />
+        <!--<Setter Property="LineHeight" Value="20" />-->
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
     </Style>
@@ -183,7 +183,7 @@
     <Style x:Key="Type.Caption" TargetType="TextBlock">
         <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}" />
         <Setter Property="FontWeight" Value="Regular" />
-        <Setter Property="LineHeight" Value="16" />
+        <!--<Setter Property="LineHeight" Value="16" />-->
         <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
         <Setter Property="TextWrapping" Value="Wrap" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
@@ -206,7 +206,7 @@
     <Style x:Key="Type.Overline" TargetType="TextBlock">
         <Setter Property="FontSize" Value="{DynamicResource FontSizeTiny}" />
         <Setter Property="FontWeight" Value="Medium" />
-        <Setter Property="LineHeight" Value="16" />
+        <!--<Setter Property="LineHeight" Value="16" />-->
         <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
     </Style>

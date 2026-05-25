@@ -3,6 +3,23 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes">
 
+    <!--
+        ╔══════════════════════════════════════════════════════════════════════════╗
+        ║                         DateTimePicker.xaml                             ║
+        ║           أنماط منتقي التاريخ والوقت — Date & Time Pickers              ║
+        ║                                                                          ║
+        ║  الأنواع:                                                                ║
+        ║   • Input.DatePicker         — منتقي التاريخ الأساسي                    ║
+        ║   • Input.DatePicker.Compact — منتقي التاريخ المضغوط                    ║
+        ║   • Input.TimePicker         — منتقي الوقت الأساسي                      ║
+        ║   • Input.TimePicker.Compact — منتقي الوقت المضغوط                      ║
+        ║   • Dp.Filled / Dp.Outlined  — أسماء مستعارة للتوافق                    ║
+        ║                                                                          ║
+        ║  التبعيات: AppColors.xaml                                                ║
+        ╚══════════════════════════════════════════════════════════════════════════╝
+    -->
+
+    <!--  Input.DatePicker — منتقي التاريخ الأساسي (ارتفاع 52 مع أيقونة)  -->
     <Style
         x:Key="Input.DatePicker"
         BasedOn="{StaticResource MaterialDesignDatePicker}"
@@ -37,6 +54,7 @@
         </Style.Triggers>
     </Style>
 
+    <!--  Input.DatePicker.Compact — منتقي التاريخ المضغوط (ارتفاع 44)  -->
     <Style
         x:Key="Input.DatePicker.Compact"
         BasedOn="{StaticResource MaterialDesignDatePicker}"
@@ -69,6 +87,7 @@
         </Style.Triggers>
     </Style>
 
+    <!--  Input.TimePicker — منتقي الوقت الأساسي (ارتفاع 52 مع أيقونة)  -->
     <Style
         x:Key="Input.TimePicker"
         BasedOn="{StaticResource MaterialDesignTimePicker}"
@@ -101,6 +120,7 @@
         </Style.Triggers>
     </Style>
 
+    <!--  Input.TimePicker.Compact — منتقي الوقت المضغوط (ارتفاع 44)  -->
     <Style
         x:Key="Input.TimePicker.Compact"
         BasedOn="{StaticResource MaterialDesignTimePicker}"
@@ -132,10 +152,12 @@
         </Style.Triggers>
     </Style>
 
+    <!--  Dp.Filled — اسم مستعار لمنتقي التاريخ الممتلئ  -->
     <Style
         x:Key="Dp.Filled"
         BasedOn="{StaticResource Input.DatePicker}"
         TargetType="DatePicker" />
+    <!--  Dp.Outlined — اسم مستعار لمنتقي التاريخ بإطار  -->
     <Style
         x:Key="Dp.Outlined"
         BasedOn="{StaticResource Input.DatePicker}"

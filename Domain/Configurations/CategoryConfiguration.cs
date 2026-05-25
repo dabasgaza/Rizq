@@ -4,8 +4,16 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace Domain.Configurations;
 
+/// <summary>
+/// تكوين جدول الفئات (Categories) في قاعدة البيانات.
+/// يحدد اسم الجدول، المفتاح الأساسي (Id)، والقيود على اسم الفئة ووصفها،
+/// بالإضافة إلى العلاقة مع جدول المنتجات (Products).
+/// </summary>
 public class CategoryConfiguration : IEntityTypeConfiguration<Category>
 {
+    /// <summary>
+    /// تكوين الكيان Category باستخدام EntityTypeBuilder.
+    /// </summary>
     public void Configure(EntityTypeBuilder<Category> builder)
     {
         builder.HasKey(e => e.Id);

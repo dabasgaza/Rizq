@@ -270,6 +270,7 @@
                                     <md:PackIcon Width="24" Kind="ViewDashboard" />
                                 </RadioButton>
                                 <RadioButton
+                                    x:Name="RB_Products"
                                     Uid="Products"
                                     HorizontalAlignment="Center"
                                     Checked="NavRail_Checked"
@@ -280,6 +281,7 @@
                                     <md:PackIcon Width="24" Kind="Package" />
                                 </RadioButton>
                                 <RadioButton
+                                    x:Name="RB_Customers"
                                     Uid="Customers"
                                     HorizontalAlignment="Center"
                                     Checked="NavRail_Checked"
@@ -290,6 +292,7 @@
                                     <md:PackIcon Width="24" Kind="AccountGroup" />
                                 </RadioButton>
                                 <RadioButton
+                                    x:Name="RB_Suppliers"
                                     Uid="Suppliers"
                                     HorizontalAlignment="Center"
                                     Checked="NavRail_Checked"
@@ -300,6 +303,7 @@
                                     <md:PackIcon Width="24" Kind="TruckDelivery" />
                                 </RadioButton>
                                 <RadioButton
+                                    x:Name="RB_Sales"
                                     Uid="Sales"
                                     HorizontalAlignment="Center"
                                     Checked="NavRail_Checked"
@@ -310,6 +314,7 @@
                                     <md:PackIcon Width="24" Kind="Cart" />
                                 </RadioButton>
                                 <RadioButton
+                                    x:Name="RB_PurchaseOrders"
                                     Uid="PurchaseOrders"
                                     HorizontalAlignment="Center"
                                     Checked="NavRail_Checked"
@@ -325,6 +330,7 @@
                                 <!--  قسم المالية  -->
                                 <TextBlock Style="{DynamicResource NavRail.SectionHeader}" Text="المالية" />
                                 <RadioButton
+                                    x:Name="RB_Expenses"
                                     Uid="Expenses"
                                     HorizontalAlignment="Center"
                                     Checked="NavRail_Checked"
@@ -337,9 +343,43 @@
 
                                 <Separator Style="{DynamicResource NavRail.Divider}" />
 
-                                <!--  قسم الإعدادات  -->
-                                <TextBlock Style="{DynamicResource NavRail.SectionHeader}" Text="الإعدادات" />
+                                <!--  قسم الإعدادات (Admin Only)  -->
+                                <TextBlock x:Name="RB_SettingsHeader" Style="{DynamicResource NavRail.SectionHeader}" Text="الإعدادات" />
                                 <RadioButton
+                                    x:Name="RB_Categories"
+                                    Uid="Categories"
+                                    HorizontalAlignment="Center"
+                                    Checked="NavRail_Checked"
+                                    GroupName="Nav"
+                                    Style="{DynamicResource NavRail.Item}"
+                                    Tag="تصنيفات المنتجات"
+                                    ToolTip="إدارة تصنيفات المنتجات">
+                                    <md:PackIcon Width="24" Kind="Shape" />
+                                </RadioButton>
+                                <RadioButton
+                                    x:Name="RB_Units"
+                                    Uid="Units"
+                                    HorizontalAlignment="Center"
+                                    Checked="NavRail_Checked"
+                                    GroupName="Nav"
+                                    Style="{DynamicResource NavRail.Item}"
+                                    Tag="وحدات القياس"
+                                    ToolTip="إدارة وحدات القياس">
+                                    <md:PackIcon Width="24" Kind="ScaleBalance" />
+                                </RadioButton>
+                                <RadioButton
+                                    x:Name="RB_PaymentMethods"
+                                    Uid="PaymentMethods"
+                                    HorizontalAlignment="Center"
+                                    Checked="NavRail_Checked"
+                                    GroupName="Nav"
+                                    Style="{DynamicResource NavRail.Item}"
+                                    Tag="طرق الدفع"
+                                    ToolTip="إدارة طرق الدفع">
+                                    <md:PackIcon Width="24" Kind="CreditCardSettings" />
+                                </RadioButton>
+                                <RadioButton
+                                    x:Name="RB_Settings"
                                     Uid="Settings"
                                     HorizontalAlignment="Center"
                                     Checked="NavRail_Checked"
@@ -349,6 +389,45 @@
                                     ToolTip="إعدادات النظام والمستخدم">
                                     <md:PackIcon Width="24" Kind="Cog" />
                                 </RadioButton>
+                                <RadioButton
+                                    x:Name="RB_Logs"
+                                    Uid="Logs"
+                                    HorizontalAlignment="Center"
+                                    Checked="NavRail_Checked"
+                                    GroupName="Nav"
+                                    Style="{DynamicResource NavRail.Item}"
+                                    Tag="سجلات النظام"
+                                    ToolTip="سجلات النظام والأخطاء">
+                                    <md:PackIcon Width="24" Kind="ShieldAlert" />
+                                </RadioButton>
+
+                                <Separator Style="{DynamicResource NavRail.Divider}" />
+
+                                <!--  Logout Button  -->
+                                <Button
+                                    x:Name="LogoutBtn"
+                                    Height="48"
+                                    Margin="8,8,8,16"
+                                    HorizontalAlignment="Stretch"
+                                    Click="LogoutBtn_Click"
+                                    Style="{DynamicResource Btn.Outlined}"
+                                    ToolTip="تسجيل الخروج">
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                        <md:PackIcon
+                                            Width="20"
+                                            Height="20"
+                                            VerticalAlignment="Center"
+                                            Foreground="{DynamicResource ErrorBrush}"
+                                            Kind="Logout" />
+                                        <TextBlock
+                                            Margin="8,0,0,0"
+                                            VerticalAlignment="Center"
+                                            FontSize="13"
+                                            FontWeight="SemiBold"
+                                            Foreground="{DynamicResource ErrorBrush}"
+                                            Text="تسجيل الخروج" />
+                                    </StackPanel>
+                                </Button>
                             </StackPanel>
                         </ScrollViewer>
                     </Border>
@@ -492,5 +571,14 @@
                 </Grid>
             </Grid>
         </md:DialogHost>
+
+        <!--  Dimming Overlay  -->
+        <Border
+            x:Name="DimOverlay"
+            Grid.Row="0"
+            Grid.RowSpan="3"
+            Panel.ZIndex="1000"
+            Background="#52000000"
+            Visibility="Collapsed" />
     </Grid>
 </Window>

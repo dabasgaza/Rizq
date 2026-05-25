@@ -9,6 +9,7 @@ D:\MyWork\Rizq\Service\obj\Debug\net10.0\Service.GeneratedMSBuildEditorConfig.ed
 D:\MyWork\Rizq\Service\obj\Debug\net10.0\Service.AssemblyInfoInputs.cache
 D:\MyWork\Rizq\Service\obj\Debug\net10.0\Service.AssemblyInfo.cs
 D:\MyWork\Rizq\Service\obj\Debug\net10.0\Service.csproj.CoreCompileInputs.cache
+D:\MyWork\Rizq\Service\obj\Debug\net10.0\Service.sourcelink.json
 D:\MyWork\Rizq\Service\obj\Debug\net10.0\Service.csproj.Up2Date
 D:\MyWork\Rizq\Service\obj\Debug\net10.0\Service.dll
 D:\MyWork\Rizq\Service\obj\Debug\net10.0\refint\Service.dll

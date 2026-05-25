@@ -4,12 +4,18 @@
     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
 
     <!--
-        ══════════════════════════════════════════════════════════════════════════
-        PopupBox Styles — تخصيص صناديق القوائم المنبثقة
-        ══════════════════════════════════════════════════════════════════════════
+        ╔══════════════════════════════════════════════════════════════════════════╗
+        ║                         PopupBox.xaml                                   ║
+        ║           أنماط القوائم المنبثقة — MaterialDesign PopupBox             ║
+        ║                                                                          ║
+        ║  الأنواع:                                                                ║
+        ║   • PopupBox — القائمة المنبثقة المخصصة (Menu Overlay)                  ║
+        ║                                                                          ║
+        ║  التبعيات: AppColors.xaml                                                ║
+        ╚══════════════════════════════════════════════════════════════════════════╝
     -->
 
-    <!--  النمط الأساسي لـ PopupBox المستخدم في تصفية الحلقات  -->
+    <!--  PopupBox — القائمة المنبثقة المخصصة (أيقونة النقاط الثلاث)  -->
     <Style x:Key="MaterialDesignPopupBox" TargetType="{x:Type materialDesign:PopupBox}">
         <Setter Property="Foreground" Value="{DynamicResource PrimaryMainBrush}" />
         <Setter Property="Background" Value="Transparent" />

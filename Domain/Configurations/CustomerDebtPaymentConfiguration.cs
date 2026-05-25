@@ -4,8 +4,15 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace Domain.Configurations;
 
+/// <summary>
+/// تكوين جدول تسديدات ديون العملاء (CustomerDebtPayments) في قاعدة البيانات.
+/// يحدد المفتاح الأساسي (Id)، ونوع البيانات للمبلغ، وطول حقل الملاحظات.
+/// </summary>
 public class CustomerDebtPaymentConfiguration : IEntityTypeConfiguration<CustomerDebtPayment>
 {
+    /// <summary>
+    /// تكوين الكيان CustomerDebtPayment باستخدام EntityTypeBuilder.
+    /// </summary>
     public void Configure(EntityTypeBuilder<CustomerDebtPayment> builder)
     {
         builder.HasKey(e => e.Id);

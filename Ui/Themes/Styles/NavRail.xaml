@@ -3,7 +3,23 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes">
 
-    <!--  MD3 Navigation Rail Container  -->
+    <!--
+        ╔══════════════════════════════════════════════════════════════════════════╗
+        ║                         NavRail.xaml                                    ║
+        ║           أنماط شريط التنقل الجانبي — MD3 Navigation Rail              ║
+        ║                                                                          ║
+        ║  الأنواع:                                                                ║
+        ║   • NavRail.Container    — حاوية الشريط الجانبي (80px)                  ║
+        ║   • NavRail.Logo         — شعار/صورة التطبيق في الشريط                  ║
+        ║   • NavRail.Item         — عنصر التنقل (RadioButton مع حركات)           ║
+        ║   • NavRail.SectionHeader— عنوان القسم                                  ║
+        ║   • NavRail.Divider      — فاصل بين الأقسام                             ║
+        ║                                                                          ║
+        ║  التبعيات: AppColors.xaml                                                ║
+        ╚══════════════════════════════════════════════════════════════════════════╝
+    -->
+
+    <!--  NavRail.Container — حاوية شريط التنقل الجانبي بعرض 80 بكسل  -->
     <Style x:Key="NavRail.Container" TargetType="Border">
         <Setter Property="Width" Value="80" />
         <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
@@ -11,7 +27,7 @@
         <Setter Property="BorderThickness" Value="0,0,1,0" />
     </Style>
 
-    <!--  MD3 NavRail Logo Badge  -->
+    <!--  NavRail.Logo — شارة شعار التطبيق في أعلى شريط التنقل  -->
     <Style x:Key="NavRail.Logo" TargetType="Border">
         <Setter Property="Width" Value="44" />
         <Setter Property="Height" Value="44" />
@@ -20,7 +36,7 @@
         <Setter Property="HorizontalAlignment" Value="Center" />
     </Style>
 
-    <!--  MD3 NavRail Item (RadioButton)  -->
+    <!--  NavRail.Item — عنصر التنقل الجانبي (RadioButton مع تأثيرات حركية عند التحديد)  -->
     <Style x:Key="NavRail.Item" TargetType="RadioButton">
         <Setter Property="Height" Value="72" />
         <Setter Property="Margin" Value="4,2" />
@@ -154,6 +170,7 @@
         </Setter>
     </Style>
 
+    <!--  NavRail.SectionHeader — عنوان قسم في شريط التنقل  -->
     <Style x:Key="NavRail.SectionHeader" TargetType="TextBlock">
         <Setter Property="FontSize" Value="9" />
         <Setter Property="FontWeight" Value="SemiBold" />
@@ -162,6 +179,7 @@
         <Setter Property="Margin" Value="0,12,0,4" />
     </Style>
 
+    <!--  NavRail.Divider — فاصل أفقي بين أقسام شريط التنقل  -->
     <Style x:Key="NavRail.Divider" TargetType="Separator">
         <Setter Property="Width" Value="40" />
         <Setter Property="Height" Value="1" />

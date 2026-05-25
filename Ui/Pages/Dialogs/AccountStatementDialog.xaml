@@ -1,0 +1,236 @@
+<Window
+    x:Class="Ui.Pages.Dialogs.AccountStatementDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+    Title="كشف حساب تفصيلي"
+    Style="{StaticResource dialog.Window}"
+    WindowStartupLocation="CenterScreen">
+
+    <Border
+        Margin="16"
+        Background="{DynamicResource SurfaceBrush}"
+        BorderBrush="{DynamicResource OutlineVariantBrush}"
+        BorderThickness="1"
+        CornerRadius="16"
+        Effect="{DynamicResource Shadow.Dialog}">
+        <Grid
+            Width="800"
+            Height="600"
+            Margin="24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!--  Header  -->
+            <Grid
+                Grid.Row="0"
+                Margin="0,0,0,16"
+                Background="Transparent"
+                MouseDown="Header_MouseDown">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <md:PackIcon
+                        Width="24"
+                        Height="24"
+                        VerticalAlignment="Center"
+                        Foreground="{DynamicResource PrimaryBrush}"
+                        Kind="FileDocument" />
+                    <TextBlock
+                        Margin="8,0,0,0"
+                        VerticalAlignment="Center"
+                        Style="{DynamicResource Type.TitleMedium}"
+                        Text="كشف حساب تفصيلي" />
+                    <TextBlock
+                        x:Name="EntityNameText"
+                        Margin="12,0,0,0"
+                        VerticalAlignment="Center"
+                        FontSize="18"
+                        FontWeight="SemiBold"
+                        Foreground="{DynamicResource SecondaryMainBrush}"
+                        Text="[اسم الحساب]" />
+                </StackPanel>
+                <Button
+                    Grid.Column="1"
+                    Click="CloseBtn_Click"
+                    Style="{DynamicResource Btn.Icon}"
+                    ToolTip="إغلاق">
+                    <md:PackIcon
+                        Width="18"
+                        Height="18"
+                        Kind="Close" />
+                </Button>
+            </Grid>
+
+            <!--  Date Range Filter  -->
+            <md:Card
+                Grid.Row="1"
+                Margin="0,0,0,16"
+                Padding="16,12"
+                Style="{DynamicResource Card.Outlined}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <DatePicker
+                        x:Name="StartDatePicker"
+                        Grid.Column="0"
+                        Margin="0,0,16,0"
+                        md:HintAssist.Hint="تاريخ البداية"
+                        SelectedDateChanged="FilterChanged"
+                        Style="{DynamicResource MaterialDesignDatePicker}" />
+                    <DatePicker
+                        x:Name="EndDatePicker"
+                        Grid.Column="1"
+                        Margin="0,0,16,0"
+                        md:HintAssist.Hint="تاريخ النهاية"
+                        SelectedDateChanged="FilterChanged"
+                        Style="{DynamicResource MaterialDesignDatePicker}" />
+                    <Button
+                        Grid.Column="2"
+                        Width="100"
+                        Click="LoadStatement_Click"
+                        Content="عرض"
+                        Style="{DynamicResource Btn.Filled}" />
+                </Grid>
+            </md:Card>
+
+            <!--  Data Grid  -->
+            <md:Card
+                Grid.Row="2"
+                Padding="0"
+                VerticalAlignment="Stretch"
+                Style="{DynamicResource Card.Outlined}">
+                <DataGrid
+                    x:Name="StatementGrid"
+                    VerticalAlignment="Stretch"
+                    AutoGenerateColumns="False"
+                    CellStyle="{DynamicResource Grid.Cell}"
+                    ColumnHeaderStyle="{DynamicResource Grid.Header}"
+                    IsReadOnly="True"
+                    RowStyle="{DynamicResource Grid.Row}"
+                    Style="{DynamicResource Grid.Base}"
+                    VerticalScrollBarVisibility="Auto">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn
+                            Width="150"
+                            Binding="{Binding Date, StringFormat='{}{0:yyyy/MM/dd HH:mm}'}"
+                            Header="التاريخ" />
+                        <DataGridTextColumn
+                            Width="*"
+                            Binding="{Binding Description}"
+                            Header="البيان / الحركة" />
+                        <DataGridTextColumn
+                            Width="120"
+                            Binding="{Binding Debit, StringFormat='{}{0:N2}'}"
+                            CellStyle="{StaticResource DataGrid.Cell.Center}"
+                            Header="مدين (+)"
+                            HeaderStyle="{StaticResource DataGrid.ColumnHeader.Center}" />
+                        <DataGridTextColumn
+                            Width="120"
+                            Binding="{Binding Credit, StringFormat='{}{0:N2}'}"
+                            CellStyle="{StaticResource DataGrid.Cell.Center}"
+                            Header="دائن (-)"
+                            HeaderStyle="{StaticResource DataGrid.ColumnHeader.Center}" />
+                        <DataGridTextColumn
+                            Width="140"
+                            Binding="{Binding RunningBalance, StringFormat='{}{0:N2}'}"
+                            CellStyle="{StaticResource DataGrid.Cell.Center}"
+                            Header="الرصيد التراكمي"
+                            HeaderStyle="{StaticResource DataGrid.ColumnHeader.Center}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </md:Card>
+
+            <!--  Summary  -->
+            <Grid Grid.Row="3" Margin="0,16,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <md:Card
+                    Grid.Column="0"
+                    Margin="0,0,8,0"
+                    Padding="12"
+                    Background="{DynamicResource SurfaceContainerLowBrush}"
+                    Style="{DynamicResource Card.Outlined}">
+                    <StackPanel>
+                        <TextBlock
+                            FontSize="12"
+                            Foreground="{DynamicResource OutlineBrush}"
+                            Text="إجمالي المدين (+)" />
+                        <TextBlock
+                            x:Name="TotalDebitText"
+                            FontSize="18"
+                            FontWeight="Bold"
+                            Foreground="{DynamicResource ErrorBrush}"
+                            Text="0.00" />
+                    </StackPanel>
+                </md:Card>
+
+                <md:Card
+                    Grid.Column="1"
+                    Margin="8,0,8,0"
+                    Padding="12"
+                    Background="{DynamicResource SurfaceContainerLowBrush}"
+                    Style="{DynamicResource Card.Outlined}">
+                    <StackPanel>
+                        <TextBlock
+                            FontSize="12"
+                            Foreground="{DynamicResource OutlineBrush}"
+                            Text="إجمالي الدائن (-)" />
+                        <TextBlock
+                            x:Name="TotalCreditText"
+                            FontSize="18"
+                            FontWeight="Bold"
+                            Foreground="{DynamicResource SuccessBrush}"
+                            Text="0.00" />
+                    </StackPanel>
+                </md:Card>
+
+                <md:Card
+                    Grid.Column="2"
+                    Margin="8,0,0,0"
+                    Padding="12"
+                    Background="{DynamicResource SurfaceContainerLowBrush}"
+                    Style="{DynamicResource Card.Outlined}">
+                    <StackPanel>
+                        <TextBlock
+                            FontSize="12"
+                            Foreground="{DynamicResource OutlineBrush}"
+                            Text="الرصيد النهائي المستحق" />
+                        <TextBlock
+                            x:Name="FinalBalanceText"
+                            FontSize="18"
+                            FontWeight="Bold"
+                            Foreground="{DynamicResource PrimaryMainBrush}"
+                            Text="0.00" />
+                    </StackPanel>
+                </md:Card>
+            </Grid>
+
+            <!--  Actions  -->
+            <StackPanel
+                Grid.Row="4"
+                HorizontalAlignment="Right"
+                Orientation="Horizontal">
+                <Button
+                    Width="100"
+                    Click="CloseBtn_Click"
+                    Content="إغلاق"
+                    Style="{DynamicResource Btn.Outlined}" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

@@ -4,8 +4,16 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace Domain.Configurations;
 
+/// <summary>
+/// تكوين جدول المنتجات (Products) في قاعدة البيانات.
+/// يحدد المفتاح الأساسي (Id)، والقيود على اسم المنتج والباركود والأسعار والمخزون،
+/// وفهرس فريد على حقل الباركود، والعلاقات مع الدفعات وعناصر البيع وعناصر المشتريات.
+/// </summary>
 public class ProductConfiguration : IEntityTypeConfiguration<Product>
 {
+    /// <summary>
+    /// تكوين الكيان Product باستخدام EntityTypeBuilder.
+    /// </summary>
     public void Configure(EntityTypeBuilder<Product> builder)
     {
         builder.HasKey(e => e.Id);

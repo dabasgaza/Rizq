@@ -119,14 +119,20 @@
                                                 Click="EditBtn_Click"
                                                 Style="{DynamicResource Btn.Icon.Edit}"
                                                 Tag="{Binding Id}">
-                                                <md:PackIcon Width="18" Height="18" Kind="Pencil" />
+                                                <md:PackIcon
+                                                    Width="18"
+                                                    Height="18"
+                                                    Kind="Pencil" />
                                             </Button>
                                             <Button
                                                 Margin="8,0,0,0"
                                                 Click="DeleteBtn_Click"
                                                 Style="{DynamicResource Btn.Icon.Delete}"
                                                 Tag="{Binding Id}">
-                                                <md:PackIcon Width="18" Height="18" Kind="Delete" />
+                                                <md:PackIcon
+                                                    Width="18"
+                                                    Height="18"
+                                                    Kind="Delete" />
                                             </Button>
                                         </StackPanel>
                                     </DataTemplate>
@@ -137,7 +143,7 @@
                             <DataGridTextColumn
                                 Width="*"
                                 Binding="{Binding Name}"
-                                CellStyle="{StaticResource DataGrid.Cell.First}"
+                                CellStyle="{StaticResource DataGrid.Cell}"
                                 Header="اسم المنتج" />
 
                             <!--  Column Barcode (Center Cell Style)  -->

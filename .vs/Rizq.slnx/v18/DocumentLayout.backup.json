@@ -3,12 +3,8 @@
   "WorkspaceRootPath": "D:\\MyWork\\Rizq\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{5B286F5E-1DA4-C61D-7861-80C46E44F0B3}|Ui\\Ui.csproj|d:\\mywork\\rizq\\ui\\themes\\styles\\textbox.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{5B286F5E-1DA4-C61D-7861-80C46E44F0B3}|Ui\\Ui.csproj|solutionrelative:ui\\themes\\styles\\textbox.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5B286F5E-1DA4-C61D-7861-80C46E44F0B3}|Ui\\Ui.csproj|d:\\mywork\\rizq\\ui\\pages\\dialogs\\productdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{5B286F5E-1DA4-C61D-7861-80C46E44F0B3}|Ui\\Ui.csproj|solutionrelative:ui\\pages\\dialogs\\productdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{5B286F5E-1DA4-C61D-7861-80C46E44F0B3}|Ui\\Ui.csproj|d:\\mywork\\rizq\\ui\\pages\\loginwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{5B286F5E-1DA4-C61D-7861-80C46E44F0B3}|Ui\\Ui.csproj|solutionrelative:ui\\pages\\loginwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,7 +14,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Bookmark",
@@ -30,26 +26,14 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "ProductDialog.xaml",
-              "DocumentMoniker": "D:\\MyWork\\Rizq\\Ui\\Pages\\Dialogs\\ProductDialog.xaml",
-              "RelativeDocumentMoniker": "Ui\\Pages\\Dialogs\\ProductDialog.xaml",
-              "ToolTip": "D:\\MyWork\\Rizq\\Ui\\Pages\\Dialogs\\ProductDialog.xaml",
-              "RelativeToolTip": "Ui\\Pages\\Dialogs\\ProductDialog.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-05-22T11:48:20.204Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "TextBox.xaml",
-              "DocumentMoniker": "D:\\MyWork\\Rizq\\Ui\\Themes\\Styles\\TextBox.xaml",
-              "RelativeDocumentMoniker": "Ui\\Themes\\Styles\\TextBox.xaml",
-              "ToolTip": "D:\\MyWork\\Rizq\\Ui\\Themes\\Styles\\TextBox.xaml",
-              "RelativeToolTip": "Ui\\Themes\\Styles\\TextBox.xaml",
+              "Title": "LoginWindow.xaml",
+              "DocumentMoniker": "D:\\MyWork\\Rizq\\Ui\\Pages\\LoginWindow.xaml",
+              "RelativeDocumentMoniker": "Ui\\Pages\\LoginWindow.xaml",
+              "ToolTip": "D:\\MyWork\\Rizq\\Ui\\Pages\\LoginWindow.xaml",
+              "RelativeToolTip": "Ui\\Pages\\LoginWindow.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-05-22T11:44:49.716Z",
+              "WhenOpened": "2026-05-25T11:58:49.917Z",
               "EditorCaption": ""
             }
           ]

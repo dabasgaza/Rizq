@@ -3,7 +3,28 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes">
 
-    <!--  Default Card (Elevated Dp1)  -->
+    <!--
+        ╔══════════════════════════════════════════════════════════════════════════╗
+        ║                         Cards.xaml                                     ║
+        ║           أنماط البطاقات — Material Design 3 Card System                ║
+        ║                                                                          ║
+        ║  الأنواع:                                                                ║
+        ║   • Card.Default       — البطاقة الافتراضية (Elevated Dp1)              ║
+        ║   • Card.Flat          — بطاقة مسطحة بدون ظل                            ║
+        ║   • Card.Elevated      — بطاقة مرفوعة (Dp2)                             ║
+        ║   • Card.Stat          — بطاقة إحصاءات                                   ║
+        ║   • Card.Form          — بطاقة النماذج                                   ║
+        ║   • Card.Filled        — بطاقة ممتلئة (MD3 Filled)                       ║
+        ║   • Card.Outlined      — بطاقة بإطار (MD3 Outlined)                      ║
+        ║   • Card.Info/Warning/Success/Error — بطاقات التنبيه والحالة             ║
+        ║   • StatIcon.*         — أيقونات الإحصاءات                               ║
+        ║   • Window.Footer / Footer.Form — تذييل النافذة                          ║
+        ║                                                                          ║
+        ║  التبعيات: AppColors.xaml                                                ║
+        ╚══════════════════════════════════════════════════════════════════════════╝
+    -->
+
+    <!--  Card.Default — البطاقة الافتراضية مع ظل خفيف (Dp1)  -->
     <Style
         x:Key="Card.Default"
         BasedOn="{StaticResource {x:Type md:Card}}"
@@ -15,7 +36,7 @@
         <Setter Property="md:ElevationAssist.Elevation" Value="Dp1" />
     </Style>
 
-    <!--  Flat Card (No shadow, plain container)  -->
+    <!--  Card.Flat — بطاقة مسطحة بدون ظل لحاويات المحتوى البسيطة  -->
     <Style
         x:Key="Card.Flat"
         BasedOn="{StaticResource {x:Type md:Card}}"
@@ -27,7 +48,7 @@
         <Setter Property="md:ElevationAssist.Elevation" Value="Dp0" />
     </Style>
 
-    <!--  MD3 Elevated Card  -->
+    <!--  Card.Elevated — بطاقة مرفوعة بظل أعلى (Dp2) للعناصر البارزة  -->
     <Style
         x:Key="Card.Elevated"
         BasedOn="{StaticResource {x:Type md:Card}}"
@@ -39,7 +60,7 @@
         <Setter Property="md:ElevationAssist.Elevation" Value="Dp2" />
     </Style>
 
-    <!--  Stat Card  -->
+    <!--  Card.Stat — بطاقة إحصاءات بحجم مناسب للوحة المعلومات  -->
     <Style
         x:Key="Card.Stat"
         BasedOn="{StaticResource {x:Type md:Card}}"
@@ -51,7 +72,7 @@
         <Setter Property="md:ElevationAssist.Elevation" Value="Dp1" />
     </Style>
 
-    <!--  Form Container Card  -->
+    <!--  Card.Form — بطاقة النماذج مع هامش عريض وظل متوسط (Dp3)  -->
     <Style
         x:Key="Card.Form"
         BasedOn="{StaticResource {x:Type md:Card}}"
@@ -62,7 +83,9 @@
         <Setter Property="md:ElevationAssist.Elevation" Value="Dp3" />
     </Style>
 
-    <!--  Alert and Status Cards (using Border)  -->
+    <!--
+        ─── بطاقات التنبيه والحالة — تستخدم Border بدلاً من Card ───
+    -->
     <Style x:Key="Card.Info" TargetType="Border">
         <Setter Property="Background" Value="{DynamicResource InfoLightBrush}" />
         <Setter Property="CornerRadius" Value="{StaticResource RadiusLarge}" />
@@ -95,7 +118,9 @@
         <Setter Property="BorderThickness" Value="1" />
     </Style>
 
-    <!--  Stat Icon Borders  -->
+    <!--
+        ─── حاويات أيقونات الإحصاءات بألوان مختلفة ───
+    -->
     <Style x:Key="StatIcon.Primary" TargetType="Border">
         <Setter Property="Width" Value="48" />
         <Setter Property="Height" Value="48" />
@@ -124,7 +149,9 @@
         <Setter Property="Background" Value="{DynamicResource InfoLightBrush}" />
     </Style>
 
-    <!--  Window Footer Styles  -->
+    <!--
+        ─── أنماط تذييل النوافذ والحوارات ───
+    -->
     <Style x:Key="Window.Footer" TargetType="Border">
         <Setter Property="Padding" Value="24,20" />
         <Setter Property="BorderThickness" Value="0,1,0,0" />
@@ -139,7 +166,7 @@
         <Setter Property="CornerRadius" Value="0,0,16,16" />
     </Style>
 
-    <!--  MD3 Filled Card (No Shadow, SurfaceContainerHighest Background)  -->
+    <!--  Card.Filled — بطاقة ممتلئة بدون ظل (MD3 Filled Card) بخلفية SurfaceContainerHighest  -->
     <Style
         x:Key="Card.Filled"
         BasedOn="{StaticResource {x:Type md:Card}}"
@@ -151,7 +178,7 @@
         <Setter Property="md:ElevationAssist.Elevation" Value="Dp0" />
     </Style>
 
-    <!--  MD3 Outlined Card (No Shadow, OutlineVariant Border)  -->
+    <!--  Card.Outlined — بطاقة بإطار خارجي (MD3 Outlined Card) بدون ظل  -->
     <Style
         x:Key="Card.Outlined"
         BasedOn="{StaticResource {x:Type md:Card}}"

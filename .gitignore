@@ -2,6 +2,7 @@
 .vs/
 .kiro/
 .ce/
+.cr/
 
 # .NET
 bin/
